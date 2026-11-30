@@ -1,0 +1,106 @@
+# Windows 端任务清单
+
+从上往下做。每做完一项：勾上方框，在 `结果：` 后面写一两行实际情况，commit，push。
+卡住超过 15 分钟的，写清楚卡在哪，跳到下一项不依赖它的任务，并告诉教师。
+
+`how` 一栏的意思：**auto** 你自己用命令或脚本完成；**script** 用 Rhino 的脚本接口完成；**gui** 需要有人在界面上点，你不能操作时请教师点，你来截图。
+
+---
+
+## A. 环境（先做，约 1 小时）
+
+- [ ] **A1 工作文件夹**。仓库克隆到 `D:\DataWorkshop\data-workshop`（没有 D 盘用 `C:\DataWorkshop`）。路径纯英文，不在桌面和网盘同步目录里。
+  结果：
+- [ ] **A2 基础工具**。`python --version`（3.10 以上）、`node --version`（18 以上）、`git --version`。缺的用 winget 装。然后 `python 01_data/tests/test_coord.py`，应打印 OK。
+  结果：
+- [ ] **A3 MySQL**。装 MySQL Community Server 8.x 和 MySQL Workbench。记下安装时设的 root 密码（只告诉教师，不写进文件）。确认服务在运行，Workbench 能连上 localhost:3306。记下：安装包名和大小、安装用了几分钟、有哪些要选的选项。这些要写进课前通知。
+  结果：
+- [ ] **A4 Power BI Desktop**。从微软商店或官网装。记下版本号。**先不要登录账号**，看不登录能不能用到做图这一步。
+  结果：
+- [ ] **A5 Power BI 连 MySQL 的驱动**。在 Power BI 里选 获取数据，MySQL 数据库，看它提示缺什么驱动、给的下载链接是什么。装上，记下驱动的名字和版本，要不要重启。（BRIEF 风险 1）
+  结果：
+- [ ] **A6 Rhino 8**。确认已装，`Grasshopper` 命令能打开画布。新建一个 Python 3 Script 元件，内容只写两行 `# r: pymysql` 和 `import pymysql; a = pymysql.__version__`，看能不能自动装上并输出版本号。记下第一次用了多久，有没有弹窗。（BRIEF 风险 4）
+  结果：
+- [ ] **A7 八爪鱼**。装八爪鱼采集器，注册免费账号。确认免费版能本地采集并导出 CSV，有没有行数限制。（BRIEF 风险 8）
+  结果：
+- [ ] **A8 RAWGraphs**。浏览器打开 `https://app.rawgraphs.io/`，记下打开用了几秒。如果教师说教室网络打不开，就在本机搭一份：克隆 `https://github.com/rawgraphs/rawgraphs-app`，按它的 README 建出静态文件，记下做法。（BRIEF 风险 2）
+  结果：
+- [ ] **A9 课件工具链**。`cd slides; npm install; node build_deck.js --list` 应生成 58 页的 `数据工作坊_课件.pptx`，列出缺 28 张截图和 13 个数。`pip install python-pptx` 后跑 `python slides/qa_text.py 数据工作坊_课件.pptx slides/_qa.json`，禁用写法计数应全为 0。用 PowerPoint 打开课件，确认不报修复，字体是微软雅黑。
+  结果：
+
+## B. 数据（约 1.5 小时）
+
+- [ ] **B1 高德 POI**。教师把 key 设进环境变量 `AMAP_KEY`。先 `python 01_data/scripts/fetch_amap_poi.py --probe`，对照返回的 JSON 检查脚本里用的字段名（`pois`、`location`、`adname`、`typecode`、`business.business_area` 等），不一致就改脚本。再正式跑，得到 `01_data/raw/poi_raw.csv`。记下：总行数、每个品牌的行数、有没有哪个 区×品牌 取满了上限、一共用了多少次请求。（BRIEF 风险 5）
+  结果：
+- [ ] **B2 坐标抽查**。从 `poi_raw.csv` 里挑一家位置好认的店，把它的 `lng_wgs, lat_wgs` 贴到 openstreetmap.org 的搜索框，把 `lng_gcj, lat_gcj` 贴到高德地图网页版，两边都应该落在同一栋楼上。截两张图存到 `01_data/raw/_check/`。这是对 `coord.py` 唯一的外部核对，一定要做。
+  结果：
+- [ ] **B3 行政区人口 `district.csv`**。找广州 11 个区最新的常住人口和面积，来源用广州市统计局的统计年鉴或人口普查公报的官方页面。填 `01_data/raw/district.csv` 的六列，`district` 的写法必须和高德返回的 `adname` 完全一样（天河区，不是天河）。`source_url` 填实际网址，`data_year` 填数据年份。**这一页同时是八爪鱼的课堂例子**，所以选一个表格结构清楚、不用登录的页面，记下网址；先看它的 robots.txt。找不到合适的单页表格就告诉教师，不要拼凑。
+  结果：
+- [ ] **B4 季度门店数 `brand_quarter.csv`**。从瑞幸咖啡和星巴克的季度财报新闻稿里抄期末门店数，最近 8 个季度以上。库迪没有上市，没有可靠的季度数，就不填，在结果里说明。每行的 `scope` 写清楚口径（瑞幸是全部门店，星巴克用中国门店数），`source_url` 填那一季财报的网址。数字只抄原文，不估算，不插值。
+  结果：
+- [ ] **B5 OSM 底图**。`python 01_data/scripts/fetch_osm.py`。记下用的是哪个地址、返回多少条线、文件多大。三个地址都连不上就报告。（BRIEF 风险 3）
+  结果：
+- [ ] **B6 建库和导入**。在 Workbench 里依次执行 `01_schema.sql`；用导入向导导三份 CSV（记下 poi_raw 导入用了多久，BRIEF 风险 7）；跑 `02_load.sql` 最后两句核对行数。如果向导超过 3 分钟，试 `LOAD DATA LOCAL INFILE` 的做法并记下要改哪些设置。
+  结果：
+- [ ] **B7 清洗**。逐步执行 `03_clean.sql`，每一步看输出。重点核对：第 1 步里咖啡厅的 typecode 实际是什么（BRIEF 风险 6）；第 2 步带回了哪些不相干的点；第 4 步的 `GROUP BY id, brand` 加 `HAVING` 在 MySQL 8 默认设置下能不能跑。把每个条件各去掉多少行记下来，课件第 21 页要用。SQL 有错就改。
+  结果：
+- [ ] **B8 查询和视图**。执行 `04_queries.sql` 和 `05_user.sql`。确认五个视图都能查，`reader` 账号能读不能写。把 `store`、`v_flow`、`v_flow3` 导出成 `01_data/clean/store.csv`、`flow.csv`、`flow3.csv`（utf-8）。
+  结果：
+- [ ] **B9 数字**。`python 01_data/scripts/make_numbers.py`，再 `node slides/build_deck.js --list`，缺的数应为 0。读一遍 `slides/numbers.json`，看有没有明显不合理的数（例如某个区是 0）。
+  结果：
+
+## C. 成品文件（约 1.5 小时）
+
+- [ ] **C1 `02_powerbi/workshop.pbix`**（gui）。按 `02_powerbi/steps.md` 做：连 MySQL，加载三个视图，一页上放饼图、堆积条形图、折线图，颜色用课件的三色加两级灰，标题用陈述句。保存。
+  结果：
+- [ ] **C2 RAWGraphs 的两张图**（auto）。按 `03_rawgraphs/steps.md`，用 flow.csv 做桑基图，用 flow3.csv 做冲积图，各导出 SVG 存到 `03_rawgraphs/`。如果三层的图太密，回到 SQL 给 `v_flow3` 加条件只留门店数前十的商圈，改动写回 `04_queries.sql`。
+  结果：
+- [ ] **C3 `04_poi_gh/poi_map.gh`**（script）。按 `04_poi_gh/README.md` 的五组搭画布。两个 `.py` 贴进 Python 3 Script 元件，按文件头设端口。先用 CSV 跑通，再试 MySQL。核对：点落在路网上（和 B2 的结论一致）；`use_gcj` 拨到 True 时整体偏移约 600 m；`brands` 的顺序和分支一致。脚本有错就改 `.py` 并同步到元件里。每个 Group 起中文名。只用自带元件。
+  结果：
+
+## D. 截图（约 2 小时）
+
+清单在 `slides/shots.tsv`，一共 28 张。规格见 `CLAUDE.md` 的截图一节。
+
+- [ ] **D1 截图工具**。试 `tools/shot.ps1`（未在 Windows 上跑过）：`powershell -File tools/shot.ps1 -Name test -Delay 3` 应在 3 秒后把当前前台窗口存成 `slides/assets/shots/test.png`。不好用就改它或换你自己的办法。
+  结果：
+- [ ] **D2 RAWGraphs 5 张**（auto，可用 Playwright 之类驱动浏览器）。
+  结果：
+- [ ] **D3 Grasshopper 5 张画布加 3 张视图**（script）。画布截图要能看清元件名；G-code 课件用的是 Bifocals 显示元件名，这里没有装插件，就把画布放大到元件上的字可读。三张视图用 Rhino 的 `ViewCaptureToFile`，白底，宽 2400 像素。`gh_view_wgs` 和 `gh_view_gcj` 必须是完全相同的取景。
+  结果：
+- [ ] **D4 Workbench 4 张**（gui）。
+  结果：
+- [ ] **D5 Power BI 8 张**（gui）。凭据那一张密码框里不能是明文。
+  结果：
+- [ ] **D6 八爪鱼 3 张**（gui）。账号名不要入镜。
+  结果：
+- [ ] **D7 红框**。每张 `shot` 类型的图写一个同名 `.json`：`{"boxes": {"1": [x, y, w, h], …}}`，单位像素，序号和 `pages.js` 里那一页 `items` 的顺序一致。框住的是界面元素本身，留 6 到 8 像素的边。
+  结果：
+- [ ] **D8 对界面文字**。逐页对照截图，把 `pages.js` 里 `items` 的 `name` 改成屏幕上实际显示的字（按钮名、菜单名、栏目名），`path` 改成实际的菜单路径。标题和备注里提到界面的地方一并改。（BRIEF 风险 9）
+  结果：
+
+## E. 课件和检查（约 1 小时）
+
+- [ ] **E1 建课件**。`node slides/build_deck.js --list`：缺截图 0，缺红框 0，缺数字 0。
+  结果：
+- [ ] **E2 文字检查**。`python slides/qa_text.py …`：禁用写法全为 0，没有 OVER，备注句数没有 CHECK。
+  结果：
+- [ ] **E3 看图检查**。用 PowerPoint 把课件导出成 PDF，每 12 页拼一张缩略图存到 `slides/_qa/`，逐张看：红框有没有压住要看的字，编号有没有重叠，图例有没有溢出，代码有没有超出灰底。（G-code 课件的 `qa_visual.sh` 是 Mac 上的做法，这里用 PowerShell 调 PowerPoint 的 COM 接口重写一个 `tools/qa_visual.ps1`。）
+  结果：
+- [ ] **E4 对事实**。这几处是云端凭印象写的，逐条核对，错了就改 `pages.js`：
+  - 第 7 页：高德 v5 每页最多 25 条。
+  - 第 29、30 页：Power BI 连接对话框的字段名，驱动的说法。
+  - 第 38 到 42 页：RAWGraphs 五步的名字，Sankey 在哪个分类下，三个格子叫什么。
+  - 第 44 页：625 米和 923 米（`test_coord.py` 的输出，B2 抽查通过后才算数）。
+  - 第 54 页：五条参考文献的链接逐个打开，DOI 能解析。
+  - 附录 A3：按你实际遇到的报错重写。
+  结果：
+- [ ] **E5 走一遍**。把自己当成学生，从空的 MySQL 开始，只看课件，不看别的文件，把五段完整做一遍。记下每段实际用的分钟数，和课件里哪一步看不懂、缺一步、顺序不对。这份记录写到 `slides/_qa/walkthrough.md`，交给教师决定怎么改。
+  结果：
+
+## F. 课前通知和讲义
+
+- [ ] **F1** 用 A3 到 A8 记下的安装信息，把 `00_prep/notice.md` 里的安装清单补准确（包名、大小、大概要多久）。日期和教室留给教师填。
+  结果：
+- [ ] **F2** 把课上要打的 SQL 和要改的输入整理成一页 A4 的 `handout/cheatsheet.md`：五个动作各一句例子，四个视图的列，Grasshopper 的三个开关。
+  结果：

@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+~$*
+slides/_qa.json
+# 密钥和本机设置不进仓库
+.env
+*.key
