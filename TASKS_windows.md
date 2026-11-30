@@ -1,5 +1,16 @@
 # Windows 端任务清单
 
+## 2026-12-01 现状（云端的 Claude 接上这台 Surface Studio 后记的）
+
+- 这台机器上已有：Rhino 8、Power BI Desktop（中文界面，不登录能打开）、PowerPoint、MySQL Server 8.4（有 Command Line Client 和 Configurator）、Python 3.13、Git。
+- 还没有：**MySQL Workbench、八爪鱼**。Node.js 是否已装没能确认。本机没有任何 MCP。
+- 云端 Claude 能做的：通过电脑操作看屏幕、点击、打字（Power BI、Rhino、PowerPoint、记事本已授权）；读写这个文件夹里的文件。
+- 云端 Claude 不能做的：在这台机器上跑命令。它的本机工作区起不来，提示要装最新的 Windows 更新并重启；终端窗口它只能看和点，不能打字。所以 **跑脚本、跑 mysql 命令、git、npm 这些要由本机的 Claude Code 或教师来做**。
+- 截图时没授权的窗口会被涂黑。现在屏幕中间有一个没授权的窗口挡着（系统设置和另一个应用），截 Power BI 之前要先关掉或最小化。
+- B5 已由云端完成（见下）。
+
+---
+
 从上往下做。每做完一项：勾上方框，在 `结果：` 后面写一两行实际情况，commit，push。
 卡住超过 15 分钟的，写清楚卡在哪，跳到下一项不依赖它的任务，并告诉教师。
 
@@ -38,8 +49,8 @@
   结果：
 - [ ] **B4 季度门店数 `brand_quarter.csv`**。从瑞幸咖啡和星巴克的季度财报新闻稿里抄期末门店数，最近 8 个季度以上。库迪没有上市，没有可靠的季度数，就不填，在结果里说明。每行的 `scope` 写清楚口径（瑞幸是全部门店，星巴克用中国门店数），`source_url` 填那一季财报的网址。数字只抄原文，不估算，不插值。
   结果：
-- [ ] **B5 OSM 底图**。`python 01_data/scripts/fetch_osm.py`。记下用的是哪个地址、返回多少条线、文件多大。三个地址都连不上就报告。（BRIEF 风险 3）
-  结果：
+- [x] **B5 OSM 底图**。`python 01_data/scripts/fetch_osm.py`。记下用的是哪个地址、返回多少条线、文件多大。三个地址都连不上就报告。（BRIEF 风险 3）
+  结果：2026-12-01 云端完成。overpass-api.de 和 kumi 从云端连不上，maps.mail.ru 镜像能连但一次查全部会 504，脚本已改成拆四次小查询并重试；镜像随后又连续 504，所以最终文件是用第一次成功取回的四段原始返回经 `--from-files` 生成的。12597 条线（motorway 1231，trunk 2178，primary 3502，secondary 5000，river 686），102408 个点，3.4 MB，OSM 数据时间 2026-11-30T18:15Z。**从国内网络能不能连上还没试。** secondary 正好 5000 条，要查一下是不是碰到了上限。
 - [ ] **B6 建库和导入**。在 Workbench 里依次执行 `01_schema.sql`；用导入向导导三份 CSV（记下 poi_raw 导入用了多久，BRIEF 风险 7）；跑 `02_load.sql` 最后两句核对行数。如果向导超过 3 分钟，试 `LOAD DATA LOCAL INFILE` 的做法并记下要改哪些设置。
   结果：
 - [ ] **B7 清洗**。逐步执行 `03_clean.sql`，每一步看输出。重点核对：第 1 步里咖啡厅的 typecode 实际是什么（BRIEF 风险 6）；第 2 步带回了哪些不相干的点；第 4 步的 `GROUP BY id, brand` 加 `HAVING` 在 MySQL 8 默认设置下能不能跑。把每个条件各去掉多少行记下来，课件第 21 页要用。SQL 有错就改。
