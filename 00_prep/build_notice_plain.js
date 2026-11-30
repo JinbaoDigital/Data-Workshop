@@ -19,7 +19,7 @@ const rows = [
   ["5", "Power BI Desktop", "Microsoft Store", "仅 Windows"],
 ];
 const doc = new Document({
-  creator: "钟金宝", title: "课前通知",
+  creator: "ISGBA GAFA", title: "课前通知",
   styles: { default: { document: { run: { font: FONT, size: 22 } } } },
   numbering: { config: [{ reference: "n", levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 440, hanging: 440 } }, run: { font: FONT } } }] }] },
   sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1418, bottom: 1418, left: 1418, right: 1418 } } }, children: [
@@ -32,8 +32,12 @@ const doc = new Document({
     LI("安装包较大，请提前完成，不要留到课上安装。"),
     LI("课上需要用到 MySQL 的 root 密码，请务必记住。"),
     LI("请带电源和鼠标。"),
-    LI("安装遇到问题，请在上课前联系我。"),
-    P("钟金宝", { align: AlignmentType.RIGHT, before: 480, after: 40 }),
+    LI("安装遇到问题，请在上课前联系任课教师。"),
+    P("数智赋能人文 科技驱动研究", { align: AlignmentType.RIGHT, before: 560, after: 0 }),
+    P("Digital Intelligence Empowers the Humanities", { align: AlignmentType.RIGHT, after: 0, size: 20 }),
+    P("Technology Drives Research", { align: AlignmentType.RIGHT, after: 120, size: 20 }),
+    P("广州美术学院湾区创新学院", { align: AlignmentType.RIGHT, after: 0 }),
+    P("ISGBA GAFA", { align: AlignmentType.RIGHT, after: 120, size: 20 }),
     P("2026 年 12 月 1 日", { align: AlignmentType.RIGHT }),
   ] }],
 });
