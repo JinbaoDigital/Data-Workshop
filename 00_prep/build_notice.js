@@ -47,7 +47,7 @@ let stepInst = 0;
 const steps = (arr) => { stepInst++; return arr.map((s) => LI(s, "steps", stepInst)); };
 
 const body = [
-  new Paragraph({ children: [r("数字技术：把材料与方法用准", { size: 40, bold: true })], spacing: { after: 60 } }),
+  new Paragraph({ children: [r("数字技术工作坊", { size: 40, bold: true })], spacing: { after: 60 } }),
   new Paragraph({ children: [r("下午工作坊　课前准备：请提前装好软件", { size: 26, color: GREY })], spacing: { after: 260 } }),
 
   TABLE(["", ""], [

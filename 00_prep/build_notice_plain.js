@@ -25,7 +25,7 @@ const doc = new Document({
   sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1418, bottom: 1418, left: 1418, right: 1418 } } }, children: [
     P("课前通知", { size: 32, bold: true, align: AlignmentType.CENTER, after: 360 }),
     P("各位同学："),
-    P("《数字技术：把材料与方法用准》工作坊定于 2026 年 12 月 4 日（星期五）下午 2:00 在昌岗校区设计大厦 3 楼 325 室进行。本次为上机课，请自带笔记本电脑，并在上课前安装以下软件。", { after: 240 }),
+    P("数字技术工作坊定于 2026 年 12 月 4 日（星期五）下午 2:00 在昌岗校区设计大厦 3 楼 325 室进行。本次为上机课，请自带笔记本电脑，并在上课前安装以下软件。", { after: 240 }),
     new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: widths, rows: rows.map((row, k) => new TableRow({ children: row.map((t, i) => cell(t, i, k === 0)) })) }),
     P("注意事项：", { before: 320, bold: true, after: 100 }),
     LI("Power BI Desktop 没有 Mac 版。使用 Mac 的同学请于 12 月 3 日前告知，课上与使用 Windows 的同学同组。"),

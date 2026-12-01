@@ -50,7 +50,7 @@ function shotBoxes(name, count) {
   return out;
 }
 
-const d = AD.createDeck({ title: "数字技术：把材料与方法用准", subject: "数据工作坊", author: "钟金宝" });
+const d = AD.createDeck({ title: "数字技术工作坊", subject: "数据工作坊", author: "钟金宝" });
 const { G, SIZE } = AD;
 
 function placeholder(s, name, x, y, w, h) {
