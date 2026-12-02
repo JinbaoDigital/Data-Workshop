@@ -112,6 +112,14 @@
 - 第一次点 获取数据 会弹 推出全新的 Get Data 体验，选了 不，谢谢，用的是老对话框。
 - RAWGraphs 2.1 在这台机器的 Chrome 里能打开（教室网络还没验）。贴 `flow6.csv` 的 21 行，选 Sankey Diagram（在 Networks 类），三个格子叫 Source Node、Target Node、Size，拖进去就出图。默认配色，右边按大小排，其他 排在最上面。结果图 `raw_result_sankey.png`。
 
+### 2026-12-02 13:10 补记：Power BI 直连 MySQL 通了
+
+- 教师同意后装了 MySQL Connector/NET **8.4.0**（`mysql-connector-net-8.4.0.msi`，1.6 MB，来自 downloads.mysql.com/archives/c-net/，教师本人点的安装）。重开 Power BI 后，缺组件的提示不再出现。
+- 版本要点：Connector/NET 没有 8.0.36 这一版（8.0.33 之后直接是 8.1.0）；网上说 9.x 不被识别，8.0.33 和 8.1.0 有人报连不上。这台机器上实测能用的是 8.4.0，别的版本没试。
+- 连接步骤：获取数据、MySQL 数据库、连接；服务器 `localhost`，数据库 `workshop`；凭据对话框默认在 Windows 页，要点左边的 数据库，用户名 `reader`，密码由教师输入；连接。导航器列出 13 项（9 张视图，4 张表）。勾 `workshop.store` 和 `workshop.v_share`，加载成功。载入后表名显示成 `workshop store`。
+- 没有出现加密连接的警告。
+- 现有的 `02_powerbi/workshop.pbix` 还是读 CSV 的那一版；直连版留到逐步截图时重做。
+
 ## E. 课件和检查（约 1 小时）
 
 - [ ] **E1 建课件**。`node slides/build_deck.js --list`：缺截图 0，缺红框 0，缺数字 0。
