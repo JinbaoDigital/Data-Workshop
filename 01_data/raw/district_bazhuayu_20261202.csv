@@ -1,0 +1,20 @@
+字段,字段1,字段2,字段3,字段4,字段5,字段6
+各  区,,行政区域面积,年末常住人口,年末户籍人口,常住人口密度,户籍人口密度
+,(平方公里),(万人),(万人),(人/平方公里),(人/平方公里),
+,Administrative,Permanent,Registered,Permanent,Population Density,
+Districts,Area,Population at,Permanent,Population,by Registered,
+,(sq.km),Year-end,Residents at,Density,Permanent,
+,,(10000 person),Year-end,(person/sq.km),Residents,
+,,,(10000 person),,(person/sq.km),
+全   市,Total,7434.40,1882.70,1056.61,2532,1421
+  荔湾区,  Liwan,59.10,113.30,80.48,19171,13618
+  越秀区,  Yuexiu,33.80,96,117.01,28402,34618
+  海珠区,  Haizhu,90.40,176.83,110.98,19561,12277
+  天河区,  Tianhe,96.33,223.80,109.36,23233,11353
+  白云区,  Baiyun,795.79,366.68,122.89,4608,1544
+  黄埔区,  Huangpu,484.17,122.21,70.44,2524,1455
+  番禺区,  Panyu,529.94,282.29,120.52,5327,2274
+  花都区,  Huadu,970.04,172.87,90.54,1782,933
+  南沙区,  Nansha,783.86,96.79,56.32,1235,718
+  从化区,  Conghua,1974.50,73.26,66.33,371,336
+  增城区,  Zengcheng,1616.47,158.67,111.74,982,691
