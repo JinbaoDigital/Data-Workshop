@@ -165,6 +165,14 @@ const draw = {
     return s;
   },
 
+  // 整页图：《信息化时代》原来的版式。图撑满，下面一行灰色小字写出处，别的都没有。
+  //   { t:"plate", img, ref, title, notes }   img 在 assets/cases/；title 只进日志
+  plate(p) {
+    const img = path.join(CASES, p.img);
+    if (!fs.existsSync(img)) { missingShots.push("cases/" + p.img); return d.content(p.title || p.img, p.notes, "plate-missing"); }
+    return d.plate({ image: img, ref: p.ref, notes: p.notes, title: p.title, pad: p.ref ? 0.22 : 0, refH: 0.3 });
+  },
+
   // 流程图：三个来源，MySQL，三种输出。原生形状，没有图片。
   pipeline(p) {
     return d.diagram({ title: p.title, notes: p.notes }, (s) => {

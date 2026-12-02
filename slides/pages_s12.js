@@ -16,7 +16,8 @@ const layout = (p) => {
   return Object.assign({}, p, { wide: z.w / z.h >= 2.3 });
 };
 
-module.exports = ({ n }) => [
+module.exports = ({ n }) => {
+  const pages = [
   // ═════════════ 1 为什么要可视化
   { t: "divider", title: "为什么要可视化", subtitle: "记录，推理，传达",
     notes: "这一段课上只讲其中几页，其余留给大家课后读。它回答一件事：数据已经在表里了，为什么还要把它画出来。答案分三层：图能记录，图能帮人推理，图能把结论传给别人。" },
@@ -136,6 +137,10 @@ module.exports = ({ n }) => [
     notes: "三个目的对应三种读图的人。记录是给以后的人看，包括以后的自己。推理是给正在想问题的人看，通常就是作图的人自己。传达是给别人看。同一份数据为这三个目的画出来的图可以很不一样。接下来按这三个目的各看几个例子。" },
 
   // ── 记录
+  { t: "case", title: "Muybridge 和他拍的奔马", img: "a_18.jpg",
+    cite: "Eadweard Muybridge，Animal Locomotion，1884–86",
+    notes: "马全速奔跑的时候四蹄有没有同时离地，十九世纪的人争了很久，因为眼睛看不清。左边是摄影师 Eadweard Muybridge，右边是他拍的奔马连续照片。接下来两页讲他是怎么拍的。" },
+
   { t: "case", title: "记录：奔马的四蹄有一个瞬间同时离地", en: "Eadweard Muybridge, The Horse in Motion, 1878",
     img: "a_20.jpg", wide: true,
     lines: ["一排相机，马跑过时依次触发，每张相隔不到一秒"],
@@ -513,4 +518,14 @@ module.exports = ({ n }) => [
     points: ["一行一个观测，一列一个变量", "建表写数据模型，选图想概念模型", "类型决定能用的通道", "每张表带着自己的元数据"],
     lines: ["数据集，字段，数据项，值", "N，O，Q", "来源，日期，单位，坐标系"],
     notes: "这四句话下午都会用到。建表的时候定行和列，写类型。选图表的时候看每个字段是 N、O 还是 Q。交作业和写论文的时候，把元数据那张表填好放在数据旁边。" },
-].map(layout);
+];
+  // 第 1 段用《信息化时代》原来的版式：整页图撑满，下面一行灰色的出处，讲解全部在备注里
+  const s2 = pages.findIndex((p) => p.t === "divider" && p.title === "数据是什么");
+  const own = { "s1_data_growth.png": 1, "s1_datasaurus.png": 1 };
+  const plate = (p) => {
+    if (p.t === "conclusions" || p.title === "一个泽字节有多大") return null;
+    if (p.t !== "case") return p;
+    return { t: "plate", img: own[p.img] ? p.img : p.img.replace(/^a_/, "full_"), ref: p.cite, title: p.title, notes: p.notes };
+  };
+  return pages.map((p, i) => (i < s2 ? plate(p) : layout(p))).filter(Boolean);
+};

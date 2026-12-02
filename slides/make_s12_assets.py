@@ -34,6 +34,12 @@ if len(sys.argv) > 1:
         if box:
             m = 12; box = (max(box[0] - m, 0), max(box[1] - m, 0), min(box[2] + m, im.width), min(box[3] + m, im.height)); im = im.crop(box)
         im.save(os.path.join(OUT, "a_%02d.jpg" % p), quality=86)
+    # 第 1 段用原课件的版式：整页不裁，图撑满
+    for p in [q for q in PAGES if q <= 41]:
+        subprocess.run(["pdftoppm", "-png", "-r", "150", "-f", str(p), "-l", str(p), sys.argv[1], os.path.join(tmp, "f")],
+                       check=True, stderr=subprocess.DEVNULL)
+        src = [f for f in os.listdir(tmp) if f.startswith("f-") and int(f[2:-4]) == p][0]
+        Image.open(os.path.join(tmp, src)).convert("RGB").save(os.path.join(OUT, "full_%02d.jpg" % p), quality=88)
     print("pages", len(PAGES))
 
 # ---- 全球数据量。只画查得到出处的年份
