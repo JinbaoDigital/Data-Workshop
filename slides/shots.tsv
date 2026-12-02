@@ -2,34 +2,34 @@ name	status	boxes	title
 amap_01_console	待补	无	高德开放平台登录以后，在应用管理里新建一个应用
 amap_02_key	待补	无	给应用添加 Key，服务平台选 Web 服务
 bzy_01_home	待补	无	八爪鱼首页的输入框里贴上年鉴那一页的网址，点开始采集
-bzy_02_detected	有	无	八爪鱼自己认出了表格，核对下方预览的字段数和行数
-bzy_03_flow_ready	有	无	右边出现四步流程：打开网页，滚动网页，循环列表，提取列表数据
-bzy_04_run_dialog	有	无	运行环境选本地采集，数据留在自己电脑上
-bzy_05_done	有	无	6 秒采完 19 条，点导出数据
-bzy_06_export_type	有	无	导出文件类型选 CSV 文件，存进 01_data/raw
-wb_00_home	有	无	打开 MySQL Workbench，第一次没有连接，先新建一个
-wb_00b_new_connection_filled	有	无	名字随便起，用户 root，主机 localhost，端口 3306，再存密码
-wb_00d_test_succeeded	有	无	Test Connection 通过，说明数据库在运行，密码也对
-wb_01_layout_empty	有	无	Workbench 的窗口分四块：目录，编辑区，Run，结果
-wb_01b_run_menu	有	无	Run 有两种：整个脚本 Ctrl+Enter，光标所在的一句 Ctrl+Shift+Enter
-wb_01d_tables	有	无	点 SCHEMAS 旁边的刷新，workshop 库下面出现四张表
-wb_03_all_checked_lowres	有	无	装完先数行数，和原始文件对一遍
-pbi_01_getdata_mysql	有	无	获取数据的列表里选 MySQL 数据库，点连接
-pbi_01x_mysql_connector_missing	有	无	看到这句提示，说明还没装 MySQL Connector/NET 8.4.0
-pbi_04_mysql_server	有	无	服务器填 localhost，数据库填 workshop
-pbi_05_mysql_credentials	有	无	先点左边的数据库，再填只读账号 reader
-pbi_06_navigator	有	无	导航器里勾 store 和 v_ratio，然后加载
-pbi_08_pie	有	无	饼图：点饼图图标，勾 brand，把 id 拖到值
-pbi_09_stacked	有	无	堆积条形图：勾 district，把 id 拖到 X 轴，再勾 brand
-pbi_10_ratio_in_legend	有	无	第三张图勾了比值以后是空的，因为它跑进了图例
-pbi_11_ratio_sum_menu	有	无	把它从图例拖到 X 轴，再把计数改成求和
-pbi_12_three_charts	有	无	三张图放在一页：占比，结构，比值
+bzy_02_detected	有	有	八爪鱼自己认出了表格，核对下方预览的字段数和行数
+bzy_03_flow_ready	有	有	右边出现四步流程：打开网页，滚动网页，循环列表，提取列表数据
+bzy_04_run_dialog	有	有	运行环境选本地采集，数据留在自己电脑上
+bzy_05_done	有	有	6 秒采完 19 条，点导出数据
+bzy_06_export_type	有	有	导出文件类型选 CSV 文件，存进 01_data/raw
+wb_00_home	有	有	打开 MySQL Workbench，第一次没有连接，先新建一个
+wb_00b_new_connection_filled	有	有	名字随便起，用户 root，主机 localhost，端口 3306，再存密码
+wb_00d_test_succeeded	有	有	Test Connection 通过，说明数据库在运行，密码也对
+wb_01_layout_empty	有	有	Workbench 的窗口分四块：目录，编辑区，Run，结果
+wb_01b_run_menu	有	有	Run 有两种：整个脚本 Ctrl+Enter，光标所在的一句 Ctrl+Shift+Enter
+wb_01d_tables	有	有	点 SCHEMAS 旁边的刷新，workshop 库下面出现四张表
+wb_03_all_checked_lowres	有	有	装完先数行数，和原始文件对一遍
+pbi_01_getdata_mysql	有	有	获取数据的列表里选 MySQL 数据库，点连接
+pbi_01x_mysql_connector_missing	有	有	看到这句提示，说明还没装 MySQL Connector/NET 8.4.0
+pbi_04_mysql_server	有	有	服务器填 localhost，数据库填 workshop
+pbi_05_mysql_credentials	有	有	先点左边的数据库，再填只读账号 reader
+pbi_06_navigator	有	有	导航器里勾 store 和 v_ratio，然后加载
+pbi_08_pie	有	有	饼图：点饼图图标，勾 brand，把 id 拖到值
+pbi_09_stacked	有	有	堆积条形图：勾 district，把 id 拖到 X 轴，再勾 brand
+pbi_10_ratio_in_legend	有	有	第三张图勾了比值以后是空的，因为它跑进了图例
+pbi_11_ratio_sum_menu	有	有	把它从图例拖到 X 轴，再把计数改成求和
+pbi_12_three_charts	有	有	三张图放在一页：占比，结构，比值
 pbi_result_crossfilter	有	无	点饼图里星巴克那一块，结构图跟着只亮星巴克
-raw_01_data_parsed	有	无	贴进 RAWGraphs 第一步，它认出三列：两列文字，一列数字
-raw_02_choose_sankey	有	无	第二步在图库里选 Sankey Diagram，它在 Networks 这一类
-raw_03_mapping	有	无	第三步把三列拖进三个格子：Source Node，Target Node，Size
+raw_01_data_parsed	有	有	贴进 RAWGraphs 第一步，它认出三列：两列文字，一列数字
+raw_02_choose_sankey	有	有	第二步在图库里选 Sankey Diagram，它在 Networks 这一类
+raw_03_mapping	有	有	第三步把三列拖进三个格子：Source Node，Target Node，Size
 raw_result_sankey	有	无	图马上出来：左边三个品牌，右边七个去向，带子的粗细是门店数
-gh_01_canvas	有	无	poi_map.gh 里三个脚本元件：门店，热力图，底图。能动的只有左边五样
+gh_01_canvas	有	有	poi_map.gh 里三个脚本元件：门店，热力图，底图。能动的只有左边五样
 gh_view_wgs	有	无	use_gcj 拨到 True，所有门店一起挪开约 600 米，离开了路
 gh_view_gcj	有	无	use_gcj 拨到 True，所有门店一起挪开约 600 米，离开了路
 gh_result_heat	有	无	热力图：门店最密的地方在天河的冼村和林和一带

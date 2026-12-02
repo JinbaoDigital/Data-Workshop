@@ -6,34 +6,7 @@
    "amap_02_key",
    "bzy_01_home"
   ],
-  "unboxedShots": [
-   "bzy_02_detected",
-   "bzy_03_flow_ready",
-   "bzy_04_run_dialog",
-   "bzy_05_done",
-   "bzy_06_export_type",
-   "wb_00_home",
-   "wb_00b_new_connection_filled",
-   "wb_00d_test_succeeded",
-   "wb_01_layout_empty",
-   "wb_01b_run_menu",
-   "wb_01d_tables",
-   "wb_03_all_checked_lowres",
-   "pbi_01_getdata_mysql",
-   "pbi_01x_mysql_connector_missing",
-   "pbi_04_mysql_server",
-   "pbi_05_mysql_credentials",
-   "pbi_06_navigator",
-   "pbi_08_pie",
-   "pbi_09_stacked",
-   "pbi_10_ratio_in_legend",
-   "pbi_11_ratio_sum_menu",
-   "pbi_12_three_charts",
-   "raw_01_data_parsed",
-   "raw_02_choose_sankey",
-   "raw_03_mapping",
-   "gh_01_canvas"
-  ],
+  "unboxedShots": [],
   "missingNumbers": []
  },
  "slides": [
@@ -175,7 +148,7 @@
   },
   {
    "n": 11,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "八爪鱼自己认出了表格，核对下方预览的字段数和行数",
    "body": [
     "操作提示  已识别到列表数据",
@@ -186,7 +159,7 @@
   },
   {
    "n": 12,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "右边出现四步流程：打开网页，滚动网页，循环列表，提取列表数据",
    "body": [
     "流程图  四步",
@@ -197,7 +170,7 @@
   },
   {
    "n": 13,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "运行环境选本地采集，数据留在自己电脑上",
    "body": [
     "本地采集",
@@ -207,7 +180,7 @@
   },
   {
    "n": 14,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "6 秒采完 19 条，点导出数据",
    "body": [
     "已采集到数据  19",
@@ -217,7 +190,7 @@
   },
   {
    "n": 15,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "导出文件类型选 CSV 文件，存进 01_data/raw",
    "body": [
     "CSV文件",
@@ -272,7 +245,7 @@
   },
   {
    "n": 19,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "打开 MySQL Workbench，第一次没有连接，先新建一个",
    "body": [
     "Database Connections",
@@ -282,7 +255,7 @@
   },
   {
    "n": 20,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "名字随便起，用户 root，主机 localhost，端口 3306，再存密码",
    "body": [
     "Caption  Workshop",
@@ -295,7 +268,7 @@
   },
   {
    "n": 21,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "Test Connection 通过，说明数据库在运行，密码也对",
    "body": [
     "Connection test succeeded.",
@@ -305,7 +278,7 @@
   },
   {
    "n": 22,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "Workbench 的窗口分四块：目录，编辑区，Run，结果",
    "body": [
     "SCHEMAS  有哪些库和表",
@@ -317,7 +290,7 @@
   },
   {
    "n": 23,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "Run 有两种：整个脚本 Ctrl+Enter，光标所在的一句 Ctrl+Shift+Enter",
    "body": [
     "Run Script  Ctrl+Enter",
@@ -338,7 +311,7 @@
   },
   {
    "n": 25,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "点 SCHEMAS 旁边的刷新，workshop 库下面出现四张表",
    "body": [
     "刷新",
@@ -360,7 +333,7 @@
   },
   {
    "n": 27,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "装完先数行数，和原始文件对一遍",
    "body": [
     "SELECT … COUNT(*)",
@@ -523,7 +496,7 @@
   },
   {
    "n": 39,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "获取数据的列表里选 MySQL 数据库，点连接",
    "body": [
     "获取数据",
@@ -534,7 +507,7 @@
   },
   {
    "n": 40,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "看到这句提示，说明还没装 MySQL Connector/NET 8.4.0",
    "body": [
     "此连接器需要安装一个或多个其他组件",
@@ -544,7 +517,7 @@
   },
   {
    "n": 41,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "服务器填 localhost，数据库填 workshop",
    "body": [
     "服务器  localhost",
@@ -555,7 +528,7 @@
   },
   {
    "n": 42,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "先点左边的数据库，再填只读账号 reader",
    "body": [
     "数据库  左边第二项",
@@ -567,7 +540,7 @@
   },
   {
    "n": 43,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "导航器里勾 store 和 v_ratio，然后加载",
    "body": [
     "workshop.v_ratio",
@@ -579,7 +552,7 @@
   },
   {
    "n": 44,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "饼图：点饼图图标，勾 brand，把 id 拖到值",
    "body": [
     "饼图",
@@ -590,7 +563,7 @@
   },
   {
    "n": 45,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "堆积条形图：勾 district，把 id 拖到 X 轴，再勾 brand",
    "body": [
     "堆积条形图",
@@ -602,7 +575,7 @@
   },
   {
    "n": 46,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "第三张图勾了比值以后是空的，因为它跑进了图例",
    "body": [
     "workshop v_ratio  district 和 luckin_per_starbucks",
@@ -612,7 +585,7 @@
   },
   {
    "n": 47,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "把它从图例拖到 X 轴，再把计数改成求和",
    "body": [
     "X 轴  从图例拖上来",
@@ -623,7 +596,7 @@
   },
   {
    "n": 48,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "三张图放在一页：占比，结构，比值",
    "body": [
     "占比  瑞幸 58%",
@@ -663,7 +636,7 @@
   },
   {
    "n": 52,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "贴进 RAWGraphs 第一步，它认出三列：两列文字，一列数字",
    "body": [
     "source  Aa 文字",
@@ -674,7 +647,7 @@
   },
   {
    "n": 53,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "第二步在图库里选 Sankey Diagram，它在 Networks 这一类",
    "body": [
     "Sankey Diagram  Networks"
@@ -683,7 +656,7 @@
   },
   {
    "n": 54,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "第三步把三列拖进三个格子：Source Node，Target Node，Size",
    "body": [
     "Source Node  source",
@@ -742,7 +715,7 @@
   },
   {
    "n": 59,
-   "kind": "shot-unboxed",
+   "kind": "gh",
    "title": "poi_map.gh 里三个脚本元件：门店，热力图，底图。能动的只有左边五样",
    "body": [
     "use_mysql  sql  use_gcj  两个开关，一句查询",
