@@ -65,3 +65,30 @@ SELECT id, brand, name, district, lng_wgs, lat_wgs, lng_gcj, lat_gcj FROM store;
 
 -- 把查询结果存成 CSV：在 Workbench 结果网格上方点 Export，存到 01_data/clean/
 --   v_flow 存成 flow.csv，v_flow3 存成 flow3.csv，store 整表存成 store.csv
+
+-- ───── 2026-12-02 补充的三张表 ─────
+
+-- 图 3 比值（条形图）：每个区里，一家星巴克对应几家瑞幸
+CREATE OR REPLACE VIEW v_ratio AS
+SELECT district,
+       SUM(brand = '瑞幸')   AS luckin,
+       SUM(brand = '星巴克') AS starbucks,
+       ROUND(SUM(brand = '瑞幸') / SUM(brand = '星巴克'), 1) AS luckin_per_starbucks
+FROM store GROUP BY district;
+
+-- 换分母：门店数接上人口，每万人几家
+CREATE OR REPLACE VIEW v_percap AS
+SELECT s.district, COUNT(*) AS stores, d.population_10k,
+       ROUND(COUNT(*) / d.population_10k, 2) AS stores_per_10k
+FROM store s JOIN district d ON d.district = s.district
+GROUP BY s.district, d.population_10k;
+
+-- 桑基图用：门店最多的 6 个区留名字，其余 5 个区并成 其他
+CREATE OR REPLACE VIEW v_flow6 AS
+SELECT s.brand AS source,
+       IF(t.district IS NULL, '其他', s.district) AS target,
+       COUNT(*) AS value
+FROM store s
+LEFT JOIN (SELECT district FROM store GROUP BY district ORDER BY COUNT(*) DESC LIMIT 6) t
+       ON t.district = s.district
+GROUP BY s.brand, IF(t.district IS NULL, '其他', s.district);

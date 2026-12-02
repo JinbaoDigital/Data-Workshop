@@ -101,6 +101,17 @@
 - [ ] **D8 对界面文字**。逐页对照截图，把 `pages.js` 里 `items` 的 `name` 改成屏幕上实际显示的字（按钮名、菜单名、栏目名），`path` 改成实际的菜单路径。标题和备注里提到界面的地方一并改。（BRIEF 风险 9）
   结果：
 
+### 2026-12-02 下午补记：Power BI 和 RAWGraphs 的结果
+
+- MySQL 里又加了三张视图：`v_ratio`（一家星巴克对应几家瑞幸）、`v_percap`（每万人几家）、`v_flow6`（前 6 个区加 其他）。在 Workbench 跑通，核对查询返回 43 行（11 + 21 + 11）。
+- Power BI Desktop 的界面语言改成了简体中文（选项、区域设置、应用程序语言）。这台机器的 Windows 是英文，所以默认是英文界面。
+- **Power BI 直连 MySQL 没成功**：获取数据、MySQL 数据库、连接，弹出 此连接器需要安装一个或多个其他组件才能使用。缺的是 MySQL Connector/NET。截图 `pbi_01x_mysql_connector_missing.jpg`。没有自己去下载安装，等教师定。
+- 改走 CSV：`01_data/scripts/export_clean.py` 按 03、04 两个 SQL 的规则用 Python 再算一遍，写到 `01_data/clean/`（store 2257 行，flow 33 行，flow6 21 行，数字和 MySQL 里的视图一致）。Power BI 用 获取数据、文本/CSV 读 `store.csv` 和 `v_ratio.csv`。
+- 三张图做出来了，存成 `02_powerbi/workshop.pbix`：饼图（brand，id 的计数）58.22% / 26.01% / 15.77%；堆积条形图（district，id 的计数，图例 brand）；比值条形图（v_ratio）。点饼图的一块，堆积条形图跟着高亮；比值图来自另一张表，不跟着动。
+- 做图时的实际操作：先点图标，再在右边勾字段。勾 brand 会自动进 图例，id 要拖到 值。`luckin_per_starbucks` 勾上以后进了图例，要拖到 X 轴，再把 计数 改成 求和。
+- 第一次点 获取数据 会弹 推出全新的 Get Data 体验，选了 不，谢谢，用的是老对话框。
+- RAWGraphs 2.1 在这台机器的 Chrome 里能打开（教室网络还没验）。贴 `flow6.csv` 的 21 行，选 Sankey Diagram（在 Networks 类），三个格子叫 Source Node、Target Node、Size，拖进去就出图。默认配色，右边按大小排，其他 排在最上面。结果图 `raw_result_sankey.png`。
+
 ## E. 课件和检查（约 1 小时）
 
 - [ ] **E1 建课件**。`node slides/build_deck.js --list`：缺截图 0，缺红框 0，缺数字 0。
