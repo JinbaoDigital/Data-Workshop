@@ -24,11 +24,12 @@ module.exports = (ctx) => {
     if (!KEEP.has(p.img) || (p.img === "full_29.jpg" && !keepSnow) || seen.has(p.img)) return false;
     seen.add(p.img); return true;
   });
-  return [
+  const all = [
     ...trim(s03.slice(0, cut3)), ...trim(s12), ...trim(s03.slice(cut3)), ...s4,
     v2[iDb], ...trim(x.db), ...v2.slice(iDb + 1, iRun + 1), ...x.sqlb, ...v2.slice(iRun + 1, iChart),
     v2[iChart], ...trim(x.chart), ...v2.slice(iChart + 1, iMap), ...trim(x.stage),
     v2[iMap], ...trim(x.map, true), ...x.hk, ...v2.slice(iMap + 1, iEnd), ...x.paper, ...trim(x.tail),
     ...v2.slice(iEnd, iRef + 1), x.refs,   // 附录不放进第三版，第二版里还在
   ];
+  return require("./wording_v3.js")(all, ctx);   // 页面文字：词和数留在页面上，句子进备注
 };
