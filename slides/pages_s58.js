@@ -738,9 +738,6 @@ module.exports = ({ n }) => {
       "Tufte, E. R. (1997). Visual explanations. Graphics Press.",
       "Viégas, F. B., Wattenberg, M., & Dave, K. (2004). Studying cooperation and conflict between authors with history flow visualizations. Proceedings of CHI 2004.",
       "Wickham, H. (2014). Tidy data. Journal of Statistical Software, 59(10). https://doi.org/10.18637/jss.v059.i10",
-      "国务院. (2024). 网络数据安全管理条例（国务院令第 790 号）.",
-      "刘再行. (2025). 信息与可视化设计：数据分析及可视化作为研究工具［课程讲义］. 广州美术学院.",
-      "钟金宝. (2025). 信息化时代：面对数据的囚笼［课程讲义］. 广州美术学院.",
     ],
     notes: "这一页是案例页和概念页引用的文献。操作部分用到的软件和数据来源在前一页。" };
 
