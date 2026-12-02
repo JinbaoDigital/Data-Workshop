@@ -94,3 +94,39 @@ for row, (label, s) in enumerate((("八爪鱼采回来的", a), ("门店表里�
         ax.text(x + 0.65, yy - 0.25, "U+%04X" % ord(ch), ha="center", va="center", fontsize=12, color=RED if inv else GREY, family="DejaVu Sans Mono")
 fig.savefig(os.path.join(OUT, "s4_nbsp.png"), dpi=130, bbox_inches="tight"); plt.close(fig)
 print(open(os.path.join(OUT, "s4_numbers.csv"), encoding="utf-8-sig").read())
+
+# ---- 两个教师操作的例子：用 SQL 结果里的数自己画图
+import re
+usda = list(csv.reader(open(os.path.join(ROOT, "01_data/raw/usda_food_table2_2015_18.csv"), encoding="utf-8-sig")))[1:]
+tot = {}
+for fg, var, val, _ in usda:
+    if var.startswith("Total") and var.endswith("16"):
+        tot[(fg.split(" (")[0].strip(), fg.split(" - ")[-1])] = float(val)
+pops = ["Total population", "Children age 2–19", "Adults age 20–64", "Seniors age 65 and above",
+        "Household income < 185% poverty line", "Household income 185–300% poverty line", "Household income > 300% poverty line"]
+zh = ["总体", "2 到 19 岁", "20 到 64 岁", "65 岁以上", "收入低于贫困线 1.85 倍", "1.85 到 3 倍", "高于 3 倍"]
+r1 = [(tot[("Added sugar", p)] * 4, tot[("Discretionary fats", p)], tot[("Discretionary oils", p)]) for p in pops]
+r2 = [round(a - b - c, 2) for a, b, c in r1]
+fig, axs = plt.subplots(1, 2, figsize=(15, 4.9))
+x = range(7); wd = 0.26
+for k, (lab, col) in enumerate((("糖", BLUE), ("脂肪", "#f47230"), ("油", "#00b894"))):
+    axs[0].bar([i + (k - 1) * wd for i in x], [r[k] for r in r1], wd, color=col, label=lab)
+axs[0].set_xticks(list(x)); axs[0].set_xticklabels(zh, fontsize=11, rotation=20, ha="right"); axs[0].legend(frameon=False, ncol=3, loc="upper right")
+axs[0].set_title("第一轮：三列都是 克 / 千卡", loc="left", fontsize=16, pad=10); axs[0].yaxis.grid(True, color="#E6E6E6"); axs[0].set_axisbelow(True); axs[0].tick_params(length=0)
+axs[1].bar(list(x), r2, 0.6, color=[BLUE if v >= 0 else "#f47230" for v in r2]); axs[1].axhline(0, color=INK, lw=1)
+for i, v in enumerate(r2): axs[1].text(i, v + (0.15 if v >= 0 else -0.15), "%+.2f" % v, ha="center", va="bottom" if v >= 0 else "top", fontsize=13)
+axs[1].set_xticks(list(x)); axs[1].set_xticklabels(zh, fontsize=11, rotation=20, ha="right"); axs[1].set_ylim(min(r2) - 1, max(r2) + 1)
+axs[1].set_title("第二轮：糖 减 脂肪 减 油", loc="left", fontsize=16, pad=10); axs[1].tick_params(length=0); axs[1].spines["bottom"].set_visible(False)
+fig.tight_layout(w_pad=3); fig.savefig(os.path.join(OUT, "s4_food_rounds.png"), dpi=130); plt.close(fig)
+print("food round2", r2)
+
+g = re.findall(r"\((\d+), '(\w+)', ([\d.]+|NULL), (\d+|NULL)\)", open(os.path.join(ROOT, "01_data/sql/07_grades.sql"), encoding="utf-8").read())
+g = [(nm, float(h), float(s)) for _, nm, h, s in g if h != "NULL" and s != "NULL"]
+hs, ss = [r[1] for r in g], [r[2] for r in g]
+fig, axs = plt.subplots(1, 2, figsize=(15, 4.9)); x = range(len(g)); wd = 0.4
+for ax, a, b, t in ((axs[0], hs, ss, "原始值：学习时间（小时）和成绩（分）"), (axs[1], mm(hs), mm(ss), "标准化以后：两列都在 0 到 1 之间")):
+    ax.bar([i - wd / 2 for i in x], a, wd, color=BLUE, label="学习时间"); ax.bar([i + wd / 2 for i in x], b, wd, color="#f47230", label="成绩")
+    ax.set_xticks(list(x)); ax.set_xticklabels([r[0] for r in g], fontsize=10, rotation=60, ha="right"); ax.set_title(t, loc="left", fontsize=16, pad=10)
+    ax.yaxis.grid(True, color="#E6E6E6"); ax.set_axisbelow(True); ax.tick_params(length=0); ax.legend(frameon=False, ncol=2, loc="upper right")
+fig.tight_layout(w_pad=3); fig.savefig(os.path.join(OUT, "s4_grades_norm.png"), dpi=130); plt.close(fig)
+print("grades", len(g))

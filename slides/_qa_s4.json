@@ -5,272 +5,191 @@
   "body": "",
   "other": "清理，计算，标准化",
   "mono": "",
-  "notes": "数据拿到手以后，离能画图还有一段路。这一段讲这段路上的三件事。它们在刘老师的讲义里各占一页，今天用同一份咖啡数据把三件事都做一遍。",
+  "notes": "数据拿到手以后，离能画图还有一段路。这一段讲这段路上的三件事。先由我在讲台上用两个小例子各做一遍，课后可以照着重做；然后大家在咖啡数据上动手做同样的三件事。",
   "layout": "DIVIDER"
  },
  {
   "n": 2,
   "title": "整理数据是三件事",
-  "body": "清理，统一单位 每个格子都能用 八爪鱼的人口表 两轮处理 算出回答问题的量 每万人门店数 标准化 几列用同一把尺 门店数，人口，面积 先清理，再计算，最后标准化",
-  "other": "做什么 为了什么 今天的例子",
+  "body": "清理，统一单位 每个格子都能用 美国食物摄入表 八爪鱼的人口表 两轮处理 算出回答问题的量 美国食物摄入表 每万人门店数 标准化 几列用同一把尺 成绩和学习时间 门店数，人口，面积 先清理，再计算，最后标准化",
+  "other": "做什么 为了什么 教师操作的例子 大家动手的例子",
   "mono": "",
-  "notes": "这三件事有先后。表里还有空值和多余的行时，算出来的量是错的。量算对了，几列的大小差几十倍，放在一张图上只看得见最大的那一列。所以先清理，再计算，最后标准化。",
+  "notes": "这三件事有先后。表里还有空值和多余的行时，算出来的量是错的。量算对了，几列的大小差几十倍，放在一张图上只看得见最大的那一列。两个教师操作的例子来自刘老师讲义的第 13 到 15 页，这里把它们放进 MySQL 重做一遍。",
   "layout": "CONTENT"
  },
  {
   "n": 3,
-  "title": "例一：美国农业部的食物摄入表",
-  "body": "三组数据，两种单位 糖：茶匙 / 千卡 脂肪和油：克 / 千卡 School 一列有 NA 这张表放进 MySQL，三件事里的前两件各做一遍",
-  "other": "Example 1: USDA food consumption, 2015-16",
+  "title": "例一  美国食物摄入表",
+  "body": "",
+  "other": "教师操作，课后重做。脚本 06_usda_food.sql",
   "mono": "",
-  "notes": "这是刘老师讲义第 13 页的原始表。它来自美国农业部，记录每摄入一千千卡里有多少糖、脂肪和油。红圈标出两类问题：单位有两种，学校一列有 NA。这个例子由我在讲台上操作，脚本是 06_practice.sql，课后照着重做一遍。",
-  "layout": "CONTENT"
+  "notes": "第一个例子用美国农业部的公开数据，做前两件事：清理和两轮处理。这一段大家看我操作，脚本和数据都在文件夹里，课后照着做一遍。",
+  "layout": "DIVIDER"
  },
  {
   "n": 4,
-  "title": "新建一个 schema 叫 practice，练习用的表都放在这里",
-  "body": "schema 就是一个库 practice 和 workshop 互相独立 数字先存成文字，因为有 NA",
-  "other": "01_data/sql/06_practice.sql",
-  "mono": "CREATE DATABASE IF NOT EXISTS practice; USE practice; CREATE TABLE food_raw (   food        VARCHAR(32),   unit        VARCHAR(16),   population  VARCHAR(64),   total       VARCHAR(8),   school      VARCHAR(8),   … );",
-  "notes": "在 MySQL 里 schema 和 database 是同一个意思。练习用的两张表放在一个新的库里，和咖啡数据的 workshop 库分开，练坏了可以整个删掉重来。原始表的数字列先存成文字，因为学校那一列里既有数字又有 NA。",
+  "title": "数据直接从美国农业部的网站下载，一个字都保持原样",
+  "body": "ZIP 约 123 KB food_table2.csv 共 1372 行，4 列 原文件是 Windows-1252 编码，转成 UTF-8 写成 06a_data_usda_food.sql",
+  "other": "USDA Economic Research Service, Food Consumption, Nutrient Intakes, and Diet Quality",
+  "mono": "来源   ers.usda.gov/data/foodconsumption 文件   Archived 2015-18 数据的 ZIP 取出   food_table2.csv python 01_data/scripts/fetch_usda_food.py",
+  "notes": "刘老师讲义里的食物摄入表来自美国农业部经济研究局。脚本从官网下载 2015 到 2018 年的归档数据，取出其中的 food_table2.csv，它记录每摄入一千千卡里各类食物的量。脚本只做两件事：把编码从 Windows-1252 转成 UTF-8，把每一行写成一句 INSERT。内容保持原样，清理全部留到 SQL 里做。",
   "layout": "CONTENT"
  },
  {
   "n": 5,
-  "title": "File，Open，选 06_practice.sql，按 Ctrl+Enter，每个查询一个结果页",
-  "body": "06_practice.sql Run Result #6 到 #19",
-  "other": "1 2 3 MySQL Workbench 26 1 2   Ctrl+Enter 3   十个查询，十个结果页",
-  "mono": "",
-  "notes": "整份脚本一次执行。它建库、建两张表、装数据，再依次跑十个查询。下面每个查询的结果各占一个结果页，点页签切换。接下来的几页按顺序看这些结果。",
+  "title": "新建一个库 usda_food，一张原始表，四列全部当文字",
+  "body": "每个例子一个自己的库 列名和原文件一致 id 记住原文件里的行号",
+  "other": "01_data/sql/06_usda_food.sql 第 0 步",
+  "mono": "CREATE DATABASE IF NOT EXISTS usda_food; USE usda_food; CREATE TABLE food_table2_raw (   id          INT AUTO_INCREMENT PRIMARY KEY,   food_group  VARCHAR(200),   variable    VARCHAR(80),   value       VARCHAR(16),   commodity   VARCHAR(200) );",
+  "notes": "在 MySQL 里 schema 和 database 是同一个意思。这个例子有自己的库，和咖啡数据的 workshop 库互相独立，练完可以整个删掉。原始表的四列和下载的文件一一对应，全部当文字存。多加的 id 列自动编号，用来记住每一行在原文件里的位置。",
   "layout": "CONTENT"
  },
  {
   "n": 6,
-  "title": "先看一眼原始表：unit 一列有两种写法，school 一列有 NA",
-  "body": "unit school",
-  "other": "1 2 SELECT food, unit, population, total, school FROM food_raw; 1   tsp/1000kcal 和 g/1000kcal 2   NA 是文字",
+  "title": "打开 06a 执行：1372 行装进库里",
+  "body": "06a_data_usda_food.sql ambiguous unicode characters Output",
+  "other": "1 2 3 MySQL Workbench 26 1 2   年份里的短横是 U+2013 3   9 statements executed successfully",
   "mono": "",
-  "notes": "第一个查询只是看。21 行，前 7 行是糖，单位是每千卡多少茶匙。往下是脂肪和油，单位是克。学校一列在成年人和老年人两行写着 NA，这很合理：他们在学校吃饭的数据没有采集。",
+  "notes": "File，Open，选 06a 这个文件，按 Ctrl+Enter。下面的 Output 显示 7 句 INSERT 一共装进 1372 行。编辑区上方有一条提示，说文件里有容易混淆的 Unicode 字符。它指的是年份 2015–16 中间那一横：那是一个比减号长一点的短横，编码是 U+2013。键盘上打的减号和它是两个字符，待会儿写查询条件时要留意。",
   "layout": "CONTENT"
  },
  {
   "n": 7,
-  "title": "数一数：三种食物各 7 行，各有 2 个 NA",
-  "body": "7 行，2 个 NA 7 行，2 个 NA 7 行，2 个 NA",
-  "other": "06_practice.sql 食物表第 2 步",
-  "mono": "SELECT food, unit,        COUNT(*)            AS 行数,        SUM(school = 'NA')  AS school是NA FROM food_raw GROUP BY food, unit; Added sugar，tsp/1000kcal Discretionary fats，g/1000kcal Discretionary oils，g/1000kcal",
-  "notes": "清理之前先数。按食物和单位分组，数行数，再数学校一列等于 NA 的有几个。结果是三种食物各 7 行，各有 2 个 NA，一共 6 个。数完心里有底：待会儿清理以后，空值应该正好是 6 个。",
+  "title": "先看前 10 行：一个格子里挤着好几样东西",
+  "body": "food_group variable value",
+  "other": "1 2 3 SELECT id, food_group, variable, value FROM food_table2_raw LIMIT 10; 1   食物，单位，人群 2   在哪吃的，哪两年 3   数值，存成了文字",
+  "mono": "",
+  "notes": "回到 06_usda_food.sql，整段执行，每个查询的结果各占一个结果页。第一个结果页是前 10 行。food_group 这一列里同时写着三样东西：食物是 Added sugar，单位是括号里的 tsp/1000kcal，人群是最后一段。variable 一列写着在哪吃的和哪两年。这样的表人能读，软件没法直接按食物或按人群分组。",
   "layout": "CONTENT"
  },
  {
   "n": 8,
-  "title": "NULLIF 把 NA 换成空值，CAST 把文字换成数字",
-  "body": "NULL",
-  "other": "1 CAST(NULLIF(school, 'NA') AS DECIMAL(6,2)) 1   原来写着 NA 的两格",
-  "mono": "",
-  "notes": "NULLIF 的意思是：这一格如果等于 NA，就当它是空值。外面的 CAST 再把剩下的文字换成带两位小数的数字。结果里那两格显示成 NULL。空值和 0 是两回事：0 表示吃了零克，空值表示这个数没有。算平均时，空值会被自动跳过。",
+  "title": "数一数：1372 行，98 种 food_group，14 种 variable，56 个空的",
+  "body": "1372 98，14 56",
+  "other": "06_usda_food.sql 第 2 步",
+  "mono": "SELECT COUNT(*)                   AS 行数,        COUNT(DISTINCT food_group) AS food_group的写法,        COUNT(DISTINCT variable)   AS variable的写法,        SUM(value = '')            AS value是空的 FROM food_table2_raw; 行数 food_group，variable 的写法 value 是空的",
+  "notes": "清理之前先数。1372 行等于 98 乘 14：98 种 food_group 是 14 种食物乘 7 个人群，14 种 variable 是 7 种来源乘两个年份。56 个格子是空字符串。讲义的表格里把它们写成 NA，官网的文件里是空的。数完心里有底：清理以后，空值应该正好 56 个。",
   "layout": "CONTENT"
  },
  {
   "n": 9,
-  "title": "无效数据常见的五种样子",
-  "body": "",
-  "other": "样子 在表里看到的 处理 缺失标记 NA，N/A，—，null 统一成空值 空字符串 格子是空的 统一成空值 只有空格 看起来是空的 去掉空格后统一成空值 表头行 列名占了好几行 只留一行列名 合计行 全市，总计，Total 拿掉，需要时自己加总",
+  "title": "variable 一列的分隔写法有两种",
+  "body": "Total - 2015–16 Away from home-Total-2015–16",
+  "other": "1 2 SELECT variable, COUNT(*) FROM food_table2_raw GROUP BY variable; 1   横线两边有空格 2   横线两边没有空格",
   "mono": "",
-  "notes": "同样是没有值，各个来源的写法都不同。数据库和统计软件只认一种空值，所以先把它们统一。表头行和合计行本身是有用的信息，只是它们和一行一个区的数据混在一起时，软件会把它们也当成一个区。",
+  "notes": "把 variable 的 14 种写法列出来。前两种用空格加横线加空格隔开来源和年份，后面几种直接用横线。同一张官方表格里，分隔的写法就有两种。真实数据经常这样，所以拆的时候要选一个对两种写法都成立的办法：年份总在最后 7 个字，从右边数。",
   "layout": "CONTENT"
  },
  {
   "n": 10,
-  "title": "单位和写法先统一，再比较",
+  "title": "原始表的五处要整理，各用一个函数",
   "body": "",
-  "other": "情形 例子 统一成 两种量纲 茶匙 和 克 换算成同一种，或分开画 两种数量级 人 和 万人 选一种，写进列名 同一个词多种写法 瑞幸咖啡，luckin coffee，Luckin 一个词：瑞幸 同一个地名多种写法 天河，天河区 和另一张表保持一致",
-  "mono": "",
-  "notes": "单位写在列名里是一个好习惯，例如 population_10k 表示以万人为单位。品牌和地名的写法统一以后，分组和连接才会得到完整的结果。",
+  "other": "看到的 要变成 用什么 三样东西挤在 food_group food，unit，population 三列 来源和年份挤在 variable source，years 两列 空字符串 空值 NULL 数值存成文字 数字 四种单位 要比较的几列换成同一种",
+  "mono": "SUBSTRING_INDEX LEFT，RIGHT，TRIM NULLIF CAST 乘以换算系数",
+  "notes": "这张表是接下来几页的目录。前四处在一个视图里一次做完，第五处放到第一轮处理里做。SUBSTRING_INDEX 的意思是：按某个分隔符切开，取前几段或后几段。",
   "layout": "CONTENT"
  },
  {
   "n": 11,
-  "title": "咖啡数据：八爪鱼采回来的人口表共 19 行",
-  "body": "已采集到数据 导出数据",
-  "other": "1 2 八爪鱼采集器 1   19 行 2   存成 CSV",
-  "mono": "",
-  "notes": "回到我们自己的数据。这是取数那一段用八爪鱼采的统计年鉴表格，采到 19 行。广州有 11 个区，多出来的 8 行就是接下来要清理的内容。",
+  "title": "清理写成一个视图 food_long：拆开，空值，转数字",
+  "body": "左括号前面是食物 括号里面是单位 最后一段是人群 末尾 7 个字是年份",
+  "other": "06_usda_food.sql 第 4 步",
+  "mono": "CREATE OR REPLACE VIEW food_long AS SELECT id,   TRIM(SUBSTRING_INDEX(food_group, ' (', 1)) AS food,   SUBSTRING_INDEX(SUBSTRING_INDEX(     food_group, '(', -1), ')', 1) AS unit,   SUBSTRING_INDEX(food_group, ' - ', -1)     AS population,   TRIM(TRIM(TRAILING '-' FROM TRIM(LEFT(     variable, CHAR_LENGTH(variable) - 7))))     AS source,   RIGHT(variable, 7) AS years,   CAST(NULLIF(value, '') AS DECIMAL(8,2)) AS value FROM food_table2_raw;",
+  "notes": "这一页课上只读高亮的那一行，其余课后慢慢看。高亮的一行做两件事：NULLIF 把空字符串当成空值，CAST 把文字换成带两位小数的数字。上面几行是拆字符串：食物取左括号前面的部分，单位取括号里面的部分，人群取最后一段，年份取末尾 7 个字。原始表保持原样，清理的结果是一个视图。",
   "layout": "CONTENT"
  },
  {
   "n": 12,
-  "title": "19 行里有 11 行是区，其余 8 行是表头和合计",
-  "body": "列名是 字段，字段1，字段2：先改成 district，area_km2，population_10k",
-  "other": "行 字段 字段1 字段2 字段3 1 2 到 7 8 9 10",
-  "mono": "各  区 行政区域面积 年末常住人口 Districts (平方公里) … (万人) … (万人) … 全   市 Total 7434.40 1882.70   荔湾区   Liwan 59.10 113.30   越秀区   Yuexiu 33.80 96",
-  "notes": "这是导出的 CSV 的前十行。第 1 到 7 行是网页上被拆成多行的中英文表头。第 8 行是全市合计，7434.40 平方公里，1882.70 万人。从第 9 行开始才是区。列名是采集器自动起的，没有含义，第一步先改列名。",
+  "title": "视图 food_long：一列只放一样东西",
+  "body": "food，unit，population source，years value",
+  "other": "1 2 3 SELECT … FROM food_long WHERE food = 'Added sugar' AND years LIKE '2015%' … 1   从 food_group 拆出来 2   从 variable 拆出来 3   数字，空的是 NULL",
+  "mono": "",
+  "notes": "查这个视图里糖的那几行。现在食物、单位、人群、来源、年份各占一列，可以按任何一列筛选和分组。总体的糖摄入是每千卡 7.74 茶匙，和讲义的表一致。查询条件里年份写的是 LIKE 2015 加百分号，这样就绕开了那个特殊的短横。",
   "layout": "CONTENT"
  },
  {
   "n": 13,
-  "title": "区名前面有两个不换行空格",
-  "body": "屏幕上两行字完全一样，逐个字符列出来，上面一行多两个字符 连接两张表之前，先把两边的名字逐个字符对一遍",
-  "other": "Two non-breaking spaces (U+00A0) before each district name 数据：广州统计年鉴 2024 表 1-2，八爪鱼采集于 2026-12-02",
-  "mono": "",
-  "notes": "网页为了让区名缩进，在前面放了两个不换行空格，编码是 U+00A0。它在屏幕上是空白，在数据库里是两个真实的字符。带着它去和门店表连接，11 个区一个都对不上。去掉以后 11 个区全部对上，面积和人口与年鉴原表一致。检查的办法是看长度：三个字的区名长度应该是 3，这里是 5。",
+  "title": "四种单位：茶匙，克，杯，盎司",
+  "body": "1 种：糖 2 种：脂肪，油 7 种：奶，水果，蔬菜 4 种：谷物，蛋白质",
+  "other": "06_usda_food.sql 第 5 步",
+  "mono": "SELECT unit, COUNT(DISTINCT food) AS 几种食物 FROM food_long GROUP BY unit; tsp/1000kcal g/1000kcal cup/1000kcal oz/1000kcal",
+  "notes": "单位拆成单独一列以后，一句查询就能看到全貌：14 种食物用了四种单位。糖用茶匙，脂肪和油用克。讲义的例子比较的是糖、脂肪和油三种，所以只要把糖从茶匙换成克，三列就能放在一起。",
   "layout": "CONTENT"
  },
  {
   "n": 14,
-  "title": "空值的三种写法一起数",
-  "body": "TRIM 去掉首尾空格 NULL，空字符串，空格都算空 475 家店的商圈是空的",
-  "other": "01_data/sql/03_clean.sql 第 3 步",
-  "mono": "SELECT   SUM(adname IS NULL OR TRIM(adname) = '')   AS 没有行政区,   SUM(TRIM(business_area) = '')              AS 没有商圈,   SUM(TRIM(rating) = '')                     AS 没有评分 FROM poi_raw;",
-  "notes": "门店表也要做同样的检查。这句查询把三种空值一起数出来。结果是所有门店都有行政区和坐标，475 家没有标商圈。商圈为空的店位置是有的，所以留下，画商圈有关的图时把它们归到未标商圈一类。",
+  "title": "第一轮处理：取 2015 到 2016 年的总量，糖乘以 4 换成克",
+  "body": "筛选：年份，来源 分组：按人群 糖乘以 4 三种食物各成一列",
+  "other": "06_usda_food.sql 第 6 步",
+  "mono": "CREATE OR REPLACE VIEW food_2015 AS SELECT MIN(id) AS seq, population,   MAX(CASE WHEN food = 'Added sugar'            THEN value * 4 END)  AS sugar_g,   MAX(CASE WHEN food = 'Discretionary fats'            THEN value END)      AS fat_g,   MAX(CASE WHEN food = 'Discretionary oils'            THEN value END)      AS oil_g FROM food_long WHERE years LIKE '2015%' AND source = 'Total' GROUP BY population;",
+  "notes": "第一轮处理的目标是一张整齐的小表。先筛选出 2015 到 2016 年、来源是 Total 的行，再按人群分组。每个人群有糖、脂肪、油三行，CASE WHEN 把它们各挑出来放成一列。高亮的一行是统一单位：讲义按 1 茶匙糖约 4 克换算，所以糖乘以 4。",
   "layout": "CONTENT"
  },
  {
   "n": 15,
-  "title": "CASE WHEN 把一个品牌的几种写法统一成一个词",
-  "body": "店名有中文，有英文，带分店名 有一家把 Starbucks 拼成 Starbuks 统一成三个取值",
-  "other": "01_data/sql/03_clean.sql 第 4 步",
-  "mono": "CASE   WHEN name LIKE '%瑞幸%'     OR LOWER(name) LIKE '%luckin%'    THEN '瑞幸'   WHEN name LIKE '%星巴克%'     OR LOWER(name) LIKE '%starbucks%'     OR LOWER(name) LIKE '%starbuks%'  THEN '星巴克'   WHEN name LIKE '%库迪%'     OR LOWER(name) LIKE '%cotti%'     THEN '库迪' END AS brand",
-  "notes": "这就是统一写法在 SQL 里的样子。CASE WHEN 从上往下判断，哪一条对上就用哪个词。第六行专门照顾那家拼错的星巴克。三条都对不上的行，品牌是空值，会在下一步被筛掉。",
+  "title": "视图 food_2015：7 个人群，三列都以克为单位",
+  "body": "sugar_g",
+  "other": "1 SELECT population, sugar_g, fat_g, oil_g FROM food_2015 ORDER BY seq; 1   7.74 茶匙乘以 4，得 30.96 克",
+  "mono": "",
+  "notes": "7 行，一行一个人群。糖一列是 30.96、33.56、30.76，和讲义第 14 页第一轮的表逐格一致。到这里三列单位相同，可以互相比较和加减。",
   "layout": "CONTENT"
  },
  {
   "n": 16,
-  "title": "清理的账：2258 行进，2257 行出",
-  "body": "行政区和坐标齐全 0 在广州 0 id 唯一 0 属于三个品牌之一 1 这份数据的清理主要是统一写法 原始表 poi_raw 保持原样，随时可以重洗",
-  "other": "检查 条件 拿掉几行",
-  "mono": "TRIM(…) <> '' cityname LIKE '广州%' GROUP BY id brand IS NOT NULL",
-  "notes": "每一次清理都留一张这样的账：检查了什么，条件怎么写，拿掉了几行。这里四项检查共拿掉一行，是搜瑞幸时带回来的另一家咖啡店。这张表可以直接放进论文的方法部分。",
+  "title": "第二轮处理：一句减法，算出原表里没有的量",
+  "body": "sugar_minus_fat_oil",
+  "other": "1 SELECT …, ROUND(sugar_g - fat_g - oil_g, 2) AS sugar_minus_fat_oil FROM food_2015; 1   糖 减 脂肪 减 油",
+  "mono": "",
+  "notes": "第二轮在第一轮的表上多写一列：sugar_g 减 fat_g 减 oil_g。总体是 30.96 减 16.63 再减 13.01，等于 1.32。七个结果和讲义第 14 页第二轮的表逐个一致。",
   "layout": "CONTENT"
  },
  {
   "n": 17,
-  "title": "例一第一轮：统一单位，整理成一行一个人群",
-  "body": "糖从茶匙换成克：乘以 4",
-  "other": "Round one: one unit, one row per group",
+  "title": "两轮处理画出来：第二轮的图一眼看得出谁偏高",
+  "body": "2 到 19 岁 +4.06，低收入 +3.56，65 岁以上 −2.58 第一轮让数据整齐，第二轮让数据回答问题",
+  "other": "Round one makes the table tidy. Round two makes it answer a question. 数据：USDA ERS, Food Consumption, Nutrient Intakes, and Diet Quality, 2015-16。讲法来自刘再行《信息与可视化设计》第 13，14 页",
   "mono": "",
-  "notes": "讲义第 14 页的上半部分。第一轮做两件事。一是统一单位：讲义按 1 茶匙糖约 4 克换算，原表里总体的 7.74 茶匙变成 30.96 克。二是换形状：原表是三种食物上下叠着，这里变成一行一个人群，糖、脂肪、油各一列。",
+  "notes": "用两个视图的结果各画一张图。左边是第一轮的三列，每个人群三根柱子，高低差别很小。右边是第二轮算出来的量，有正有负：2 到 19 岁和低收入人群的糖摄入相对偏高，65 岁以上和高收入人群相对偏低。同样的数据，换一个量，图就开始说话了。",
   "layout": "CONTENT"
  },
  {
   "n": 18,
-  "title": "第一轮写成一个视图：乘以 4，三种食物各成一列",
-  "body": "按人群分组 每组里挑出糖的那一行，乘以 4 脂肪和油照样各挑一行",
-  "other": "06_practice.sql 食物表第 4 步",
-  "mono": "CREATE OR REPLACE VIEW food AS SELECT pop_seq, population,   MAX(CASE WHEN food = 'Added sugar'       THEN CAST(total AS DECIMAL(6,2)) * 4 END) AS sugar_g,   MAX(CASE WHEN food = 'Discretionary fats'       THEN CAST(total AS DECIMAL(6,2)) END)     AS fat_g,   MAX(CASE WHEN food = 'Discretionary oils'       THEN CAST(total AS DECIMAL(6,2)) END)     AS oil_g FROM food_raw GROUP BY pop_seq, population;",
-  "notes": "这句稍长，读法是：按人群分组，每个人群有三行，分别是糖、脂肪、油。CASE WHEN 把糖的那一行挑出来乘以 4，命名为 sugar_g。另外两列照样挑。这种把行变成列的写法，课后慢慢看，课上只要看懂高亮的那一行是在换单位。",
-  "layout": "CONTENT"
+  "title": "例二  成绩和学习时间",
+  "body": "",
+  "other": "教师操作，课后重做。脚本 07_grades.sql",
+  "mono": "",
+  "notes": "第二个例子很小，只有 24 行，做第三件事：标准化。数据来自刘老师讲义第 15 页。",
+  "layout": "DIVIDER"
  },
  {
   "n": 19,
-  "title": "视图 food：7 行，三列都以克为单位",
-  "body": "sugar_g",
-  "other": "1 SELECT * FROM food ORDER BY pop_seq; 1   30.96，和讲义的第一轮一致",
+  "title": "新建一个库 class_grades，一张表 grades，24 行",
+  "body": "07_grades.sql SELECT * FROM grades; 结果",
+  "other": "1 2 3 MySQL Workbench 26 1 2 3   学习时间和成绩两列",
   "mono": "",
-  "notes": "查这个视图，得到 7 行。糖一列是 30.96、33.56、30.76，和讲义第一轮的表逐格一致。到这里，三列单位相同，可以互相比较和加减了。",
+  "notes": "打开 07_grades.sql，整段执行。脚本先新建一个叫 class_grades 的库，建一张表，装进 24 个学生的学习时间和成绩，然后跑五个查询。第一个结果页是整张表。学习时间最大是 16 小时，成绩最大是 97 分，两列的大小差好几倍。",
   "layout": "CONTENT"
  },
  {
   "n": 20,
-  "title": "例一第二轮：算出一个新的量",
-  "body": "糖 −（脂肪 + 油），单位是克 / 千卡 换成这个量以后，2 到 19 岁和低收入人群的糖摄入偏高，一眼可见",
-  "other": "Round two: sugar minus fat and oil",
-  "mono": "",
-  "notes": "讲义第 14 页的下半部分。第二轮在第一轮的表上再算一步：糖减去脂肪和油。总体是 30.96 减 16.63 再减 13.01，等于 1.32。同样的数据，换成这个量以后图上有正有负，哪些人群偏高一目了然。",
-  "layout": "CONTENT"
- },
- {
-  "n": 21,
-  "title": "一句减法，结果和讲义的七个数一致",
-  "body": "sugar_minus_fat_oil",
-  "other": "1 SELECT …, ROUND(sugar_g - fat_g - oil_g, 2) FROM food; 1   1.32，4.06，1.29，−2.58，3.56，2.88，−1.49",
-  "mono": "",
-  "notes": "第二轮在 SQL 里只是多写一列：sugar_g 减 fat_g 减 oil_g。七个结果和讲义逐个对上。2 到 19 岁是 4.06，最高；65 岁以上是负 2.58，最低。两轮处理的分工在这里看得很清楚：第一轮让数据整齐，第二轮让数据回答问题。",
-  "layout": "CONTENT"
- },
- {
-  "n": 22,
-  "title": "两轮处理各有一个目标",
-  "body": "第一轮 整齐 一行是一个观测，一列是一个变量 清理，筛选，改列名 第二轮 回答问题 多出一列算出来的量 分组，汇总，相除，相减 第一轮的结果存成表，第二轮的结果存成视图",
-  "other": "目标 做完的样子 工具",
-  "mono": "",
-  "notes": "一行一个观测、一列一个变量的表，统计学家 Hadley Wickham 把它叫做整洁数据。第二轮算出来的量在原始数据里是没有的，它由研究的问题决定：想比较人群之间的差别，就算比重；想比较地区之间的密度，就除以人口。",
-  "layout": "CONTENT"
- },
- {
-  "n": 23,
-  "title": "咖啡数据第一轮：一家店一行的 store 表",
-  "body": "2257 行，12 列，每个格子都有值或者是统一的空值",
-  "other": "id brand name district lng_wgs lat_wgs 瑞幸 瑞幸咖啡(广州沙面店) 荔湾区 瑞幸 瑞幸咖啡 荔湾区 星巴克 星巴克臻选(广州中国大酒店店) 越秀区",
-  "mono": "B0J02R5S4T 113.2379 23.1107 B0L1UY1WQ0 113.2279 23.1279 B00140C22H 113.2552 23.1426",
-  "notes": "清理以后的门店表。一行是一家店，这就是一个观测。品牌只有三个取值，区名和人口表的写法一致，经纬度是数字。到这里第一轮结束。",
-  "layout": "CONTENT"
- },
- {
-  "n": 24,
-  "title": "咖啡数据第二轮：门店数除以人口，得到每万人门店数",
-  "body": "1.84 1.78 1.03",
-  "other": "视图 v_percap",
-  "mono": "SELECT s.district,        COUNT(*) AS stores,        d.population_10k,        ROUND(COUNT(*) / d.population_10k, 2) AS stores_per_10k FROM store s JOIN district d ON d.district = s.district GROUP BY s.district, d.population_10k; 天河区 越秀区 白云区",
-  "notes": "第二轮的第一个量。先按区数出门店数，再接上人口，相除。高亮的那一行就是新算出来的列。天河每万人 1.84 家，越秀 1.78 家，白云 1.03 家。",
-  "layout": "CONTENT"
- },
- {
-  "n": 25,
-  "title": "换一个分母，排名跟着变",
-  "body": "天河区 411 1 1.84 1 白云区 377 2 1.03 7 越秀区 171 5 1.78 2 总数回答哪里店多，每万人回答哪里店密",
-  "other": "区 门店数 排名 每万人门店数 排名",
-  "mono": "",
-  "notes": "白云区有 366 万人，是广州人口最多的区，门店总数排第二，按人口平均以后排第七。越秀区总数第五，密度第二。两种排名都是对的，它们回答的问题不同。选哪一个由研究的问题决定，并且要写明白。",
-  "layout": "CONTENT"
- },
- {
-  "n": 26,
-  "title": "第二轮的第二个量：一家星巴克对应几家瑞幸",
-  "body": "越秀区 97 43 2.3 天河区 234 80 2.9 白云区 233 44 5.3 从化区 28 3 9.3 越往外围，比值越高",
-  "other": "区 瑞幸 星巴克 比值",
-  "mono": "",
-  "notes": "同一张门店表还可以算出别的量。这一个是每个区里瑞幸门店数除以星巴克门店数，存成视图 v_ratio。越秀 2.3，从化 9.3。它说明两个品牌的布局思路不同：星巴克集中在中心城区，瑞幸铺得更开。Power BI 那一段会把它画成条形图。",
-  "layout": "CONTENT"
- },
- {
-  "n": 27,
-  "title": "例二：成绩和学习时间",
-  "body": "学习时间 1 到 16 小时 成绩 3 到 97 分 公式：(x − min) / (max − min) 这张表也放进 practice，做第三件事：标准化",
-  "other": "Example 2: study hours and grades, (x - min) / (max - min)",
-  "mono": "",
-  "notes": "刘老师讲义第 15 页。左边是原始数据，学习时间最大是 16，成绩最大是 97，画在一张图上，蓝色的学习时间几乎贴着横轴。中间用公式把两列都换算到 0 和 1 之间。右下的图里两种颜色的柱子一样高低分明。",
-  "layout": "CONTENT"
- },
- {
-  "n": 28,
-  "title": "grades 表：24 行，学习时间和成绩两列",
-  "body": "study_hours 和 grade 24 records",
-  "other": "1 2 SELECT * FROM grades; 1   两列的大小差几倍 2",
-  "mono": "",
-  "notes": "同一份脚本里的另一张表。24 个学生，学习时间是小时，成绩是分。结果页一次显示十行，往下滚能看到其余的。",
-  "layout": "CONTENT"
- },
- {
-  "n": 29,
   "title": "Bill 的成绩是空的，Ted 两项都是空的",
   "body": "NULL",
   "other": "1 SELECT * FROM grades WHERE study_hours IS NULL OR grade IS NULL; 1   判断用 IS NULL",
   "mono": "",
-  "notes": "讲义的表格最下面两行就是它们。在 SQL 里判断空值用 IS NULL，等号对空值是无效的。",
+  "notes": "先做第一件事，找出缺的。讲义的表格最下面两行就是他们。在 SQL 里判断空值用 IS NULL。空值和 0 是两回事：0 表示考了零分，空值表示这个数没有。",
   "layout": "CONTENT"
  },
  {
-  "n": 30,
+  "n": 21,
   "title": "COUNT(*) 数行，COUNT(列) 只数有值的",
   "body": "24，23，22 1，16 3，97",
-  "other": "06_practice.sql 成绩表第 3，4 步",
+  "other": "07_grades.sql 第 3，4 步",
   "mono": "SELECT COUNT(*)           AS 行数,        COUNT(study_hours) AS 有学习时间,        COUNT(grade)       AS 有成绩 FROM grades; SELECT MIN(study_hours), MAX(study_hours),        MIN(grade),       MAX(grade) FROM grades; 行数，有学习时间，有成绩 学习时间最短，最长 成绩最低，最高",
   "notes": "两个查询。第一个数出 24 行里 23 行有学习时间，22 行有成绩。第二个取出两列各自的最小值和最大值：1 和 16，3 和 97。MIN 和 MAX 自动跳过空值。这四个数就是标准化公式里要用的。",
   "layout": "CONTENT"
  },
  {
-  "n": 31,
+  "n": 22,
   "title": "公式分三步：减最小值，除以范围，得到 0 到 1 之间的数",
   "body": "Dan 的原始值 这一列的最小值 这一列的最大值 (x − min) / (max − min) 结果 最小的那个人得到 0，最大的那个人得到 1",
   "other": "学习时间 成绩",
@@ -279,25 +198,160 @@
   "layout": "CONTENT"
  },
  {
-  "n": 32,
+  "n": 23,
   "title": "标准化写成 SQL：MIN 和 MAX 后面加 OVER ()",
   "body": "OVER () 在所有行上取最小最大 每一行都保留 有成绩的 22 行参加",
-  "other": "06_practice.sql 成绩表第 5 步",
-  "mono": "SELECT name, study_hours, grade,   ROUND((study_hours - MIN(study_hours) OVER ())       / (MAX(study_hours) OVER () - MIN(study_hours) OVER ()), 1)     AS hours_01,   ROUND((grade - MIN(grade) OVER ())       / (MAX(grade) OVER () - MIN(grade) OVER ()), 1)     AS grade_01 FROM grades WHERE grade IS NOT NULL;",
+  "other": "07_grades.sql 第 5 步",
+  "mono": "SELECT name, study_hours, grade,   ROUND(     (study_hours - MIN(study_hours) OVER ())     / (MAX(study_hours) OVER ()        - MIN(study_hours) OVER ()), 1) AS hours_01,   ROUND(     (grade - MIN(grade) OVER ())     / (MAX(grade) OVER ()        - MIN(grade) OVER ()), 1) AS grade_01 FROM grades WHERE grade IS NOT NULL;",
   "notes": "OVER 加一对空括号的意思是：在所有行上取最小值和最大值，同时保留每一行。这样每个学生都能拿自己的数去减全班的最小值。最后一行把成绩为空的两个人先放在一边。",
   "layout": "CONTENT"
  },
  {
-  "n": 33,
-  "title": "22 行结果，和讲义右边的表逐格一致",
+  "n": 24,
+  "title": "22 行结果：两列都在 0 到 1 之间",
   "body": "hours_01 和 grade_01",
-  "other": "1 ORDER BY grade_01 DESC 1   都在 0 到 1 之间",
+  "other": "1 ORDER BY grade_01 DESC 1   和讲义第 15 页右边的表一致",
   "mono": "",
   "notes": "按成绩的标准化值从高到低排。Rosie 两列都是 1.0。Francesca 学习时间也是 1.0，成绩 0.8。讲义右边那张表的 22 行，这里逐格对上了。",
   "layout": "CONTENT"
  },
  {
+  "n": 25,
+  "title": "标准化以前只看得见成绩，标准化以后两列可以逐个对照",
+  "body": "Rosie 两根柱子都最高。Kian 学习时间居中，成绩很低 标准化只改变尺度，谁高谁低的顺序保持原样",
+  "other": "Before and after min-max normalization 数据和讲法来自刘再行《信息与可视化设计》第 15 页",
+  "mono": "",
+  "notes": "左边是原始值：成绩最高 97，学习时间最高 16，蓝色的柱子几乎贴着横轴。右边是标准化以后：两种颜色的柱子一样高低分明，可以逐个学生对照。Rosie 学得最久，成绩也最好。Kian 学了 8 小时，在班上居中，成绩只有 15 分。",
+  "layout": "CONTENT"
+ },
+ {
+  "n": 26,
+  "title": "咖啡数据做同样的三件事",
+  "body": "",
+  "other": "大家动手",
+  "mono": "",
+  "notes": "两个例子看完了。现在回到自己的电脑，在咖啡数据上把清理、两轮处理、标准化各做一遍。",
+  "layout": "DIVIDER"
+ },
+ {
+  "n": 27,
+  "title": "无效数据常见的五种样子",
+  "body": "",
+  "other": "样子 在表里看到的 处理 缺失标记 NA，N/A，—，null 统一成空值 空字符串 格子是空的 统一成空值 只有空格 看起来是空的 去掉空格后统一成空值 表头行 列名占了好几行 只留一行列名 合计行 全市，总计，Total 拿掉，需要时自己加总",
+  "mono": "",
+  "notes": "同样是没有值，各个来源的写法都不同。数据库和统计软件只认一种空值，所以先把它们统一。表头行和合计行本身是有用的信息，只是它们和一行一个区的数据混在一起时，软件会把它们也当成一个区。",
+  "layout": "CONTENT"
+ },
+ {
+  "n": 28,
+  "title": "单位和写法先统一，再比较",
+  "body": "",
+  "other": "情形 例子 统一成 两种量纲 茶匙 和 克 换算成同一种，或分开画 两种数量级 人 和 万人 选一种，写进列名 同一个词多种写法 瑞幸咖啡，luckin coffee，Luckin 一个词：瑞幸 同一个地名多种写法 天河，天河区 和另一张表保持一致",
+  "mono": "",
+  "notes": "单位写在列名里是一个好习惯，例如 population_10k 表示以万人为单位。品牌和地名的写法统一以后，分组和连接才会得到完整的结果。",
+  "layout": "CONTENT"
+ },
+ {
+  "n": 29,
+  "title": "咖啡数据：八爪鱼采回来的人口表共 19 行",
+  "body": "已采集到数据 导出数据",
+  "other": "1 2 八爪鱼采集器 1   19 行 2   存成 CSV",
+  "mono": "",
+  "notes": "回到我们自己的数据。这是取数那一段用八爪鱼采的统计年鉴表格，采到 19 行。广州有 11 个区，多出来的 8 行就是接下来要清理的内容。",
+  "layout": "CONTENT"
+ },
+ {
+  "n": 30,
+  "title": "19 行里有 11 行是区，其余 8 行是表头和合计",
+  "body": "列名是 字段，字段1，字段2：先改成 district，area_km2，population_10k",
+  "other": "行 字段 字段1 字段2 字段3 1 2 到 7 8 9 10",
+  "mono": "各  区 行政区域面积 年末常住人口 Districts (平方公里) … (万人) … (万人) … 全   市 Total 7434.40 1882.70   荔湾区   Liwan 59.10 113.30   越秀区   Yuexiu 33.80 96",
+  "notes": "这是导出的 CSV 的前十行。第 1 到 7 行是网页上被拆成多行的中英文表头。第 8 行是全市合计，7434.40 平方公里，1882.70 万人。从第 9 行开始才是区。列名是采集器自动起的，没有含义，第一步先改列名。",
+  "layout": "CONTENT"
+ },
+ {
+  "n": 31,
+  "title": "区名前面有两个不换行空格",
+  "body": "屏幕上两行字完全一样，逐个字符列出来，上面一行多两个字符 连接两张表之前，先把两边的名字逐个字符对一遍",
+  "other": "Two non-breaking spaces (U+00A0) before each district name 数据：广州统计年鉴 2024 表 1-2，八爪鱼采集于 2026-12-02",
+  "mono": "",
+  "notes": "网页为了让区名缩进，在前面放了两个不换行空格，编码是 U+00A0。它在屏幕上是空白，在数据库里是两个真实的字符。带着它去和门店表连接，11 个区一个都对不上。去掉以后 11 个区全部对上，面积和人口与年鉴原表一致。检查的办法是看长度：三个字的区名长度应该是 3，这里是 5。",
+  "layout": "CONTENT"
+ },
+ {
+  "n": 32,
+  "title": "空值的三种写法一起数",
+  "body": "TRIM 去掉首尾空格 NULL，空字符串，空格都算空 475 家店的商圈是空的",
+  "other": "01_data/sql/03_clean.sql 第 3 步",
+  "mono": "SELECT   SUM(adname IS NULL OR TRIM(adname) = '')   AS 没有行政区,   SUM(TRIM(business_area) = '')              AS 没有商圈,   SUM(TRIM(rating) = '')                     AS 没有评分 FROM poi_raw;",
+  "notes": "门店表也要做同样的检查。这句查询把三种空值一起数出来。结果是所有门店都有行政区和坐标，475 家没有标商圈。商圈为空的店位置是有的，所以留下，画商圈有关的图时把它们归到未标商圈一类。",
+  "layout": "CONTENT"
+ },
+ {
+  "n": 33,
+  "title": "CASE WHEN 把一个品牌的几种写法统一成一个词",
+  "body": "店名有中文，有英文，带分店名 有一家把 Starbucks 拼成 Starbuks 统一成三个取值",
+  "other": "01_data/sql/03_clean.sql 第 4 步",
+  "mono": "CASE   WHEN name LIKE '%瑞幸%'     OR LOWER(name) LIKE '%luckin%'    THEN '瑞幸'   WHEN name LIKE '%星巴克%'     OR LOWER(name) LIKE '%starbucks%'     OR LOWER(name) LIKE '%starbuks%'  THEN '星巴克'   WHEN name LIKE '%库迪%'     OR LOWER(name) LIKE '%cotti%'     THEN '库迪' END AS brand",
+  "notes": "这就是统一写法在 SQL 里的样子。CASE WHEN 从上往下判断，哪一条对上就用哪个词。第六行专门照顾那家拼错的星巴克。三条都对不上的行，品牌是空值，会在下一步被筛掉。",
+  "layout": "CONTENT"
+ },
+ {
   "n": 34,
+  "title": "清理的账：2258 行进，2257 行出",
+  "body": "行政区和坐标齐全 0 在广州 0 id 唯一 0 属于三个品牌之一 1 这份数据的清理主要是统一写法 原始表 poi_raw 保持原样，随时可以重洗",
+  "other": "检查 条件 拿掉几行",
+  "mono": "TRIM(…) <> '' cityname LIKE '广州%' GROUP BY id brand IS NOT NULL",
+  "notes": "每一次清理都留一张这样的账：检查了什么，条件怎么写，拿掉了几行。这里四项检查共拿掉一行，是搜瑞幸时带回来的另一家咖啡店。这张表可以直接放进论文的方法部分。",
+  "layout": "CONTENT"
+ },
+ {
+  "n": 35,
+  "title": "两轮处理各有一个目标",
+  "body": "第一轮 整齐 一行是一个观测，一列是一个变量 清理，筛选，改列名 第二轮 回答问题 多出一列算出来的量 分组，汇总，相除，相减 第一轮的结果存成表，第二轮的结果存成视图",
+  "other": "目标 做完的样子 工具",
+  "mono": "",
+  "notes": "一行一个观测、一列一个变量的表，统计学家 Hadley Wickham 把它叫做整洁数据。第二轮算出来的量在原始数据里是没有的，它由研究的问题决定：想比较人群之间的差别，就算比重；想比较地区之间的密度，就除以人口。",
+  "layout": "CONTENT"
+ },
+ {
+  "n": 36,
+  "title": "咖啡数据第一轮：一家店一行的 store 表",
+  "body": "2257 行，12 列，每个格子都有值或者是统一的空值",
+  "other": "id brand name district lng_wgs lat_wgs 瑞幸 瑞幸咖啡(广州沙面店) 荔湾区 瑞幸 瑞幸咖啡 荔湾区 星巴克 星巴克臻选(广州中国大酒店店) 越秀区",
+  "mono": "B0J02R5S4T 113.2379 23.1107 B0L1UY1WQ0 113.2279 23.1279 B00140C22H 113.2552 23.1426",
+  "notes": "清理以后的门店表。一行是一家店，这就是一个观测。品牌只有三个取值，区名和人口表的写法一致，经纬度是数字。到这里第一轮结束。",
+  "layout": "CONTENT"
+ },
+ {
+  "n": 37,
+  "title": "咖啡数据第二轮：门店数除以人口，得到每万人门店数",
+  "body": "1.84 1.78 1.03",
+  "other": "视图 v_percap",
+  "mono": "SELECT s.district,        COUNT(*) AS stores,        d.population_10k,        ROUND(COUNT(*) / d.population_10k, 2) AS stores_per_10k FROM store s JOIN district d ON d.district = s.district GROUP BY s.district, d.population_10k; 天河区 越秀区 白云区",
+  "notes": "第二轮的第一个量。先按区数出门店数，再接上人口，相除。高亮的那一行就是新算出来的列。天河每万人 1.84 家，越秀 1.78 家，白云 1.03 家。",
+  "layout": "CONTENT"
+ },
+ {
+  "n": 38,
+  "title": "换一个分母，排名跟着变",
+  "body": "天河区 411 1 1.84 1 白云区 377 2 1.03 7 越秀区 171 5 1.78 2 总数回答哪里店多，每万人回答哪里店密",
+  "other": "区 门店数 排名 每万人门店数 排名",
+  "mono": "",
+  "notes": "白云区有 366 万人，是广州人口最多的区，门店总数排第二，按人口平均以后排第七。越秀区总数第五，密度第二。两种排名都是对的，它们回答的问题不同。选哪一个由研究的问题决定，并且要写明白。",
+  "layout": "CONTENT"
+ },
+ {
+  "n": 39,
+  "title": "第二轮的第二个量：一家星巴克对应几家瑞幸",
+  "body": "越秀区 97 43 2.3 天河区 234 80 2.9 白云区 233 44 5.3 从化区 28 3 9.3 越往外围，比值越高",
+  "other": "区 瑞幸 星巴克 比值",
+  "mono": "",
+  "notes": "同一张门店表还可以算出别的量。这一个是每个区里瑞幸门店数除以星巴克门店数，存成视图 v_ratio。越秀 2.3，从化 9.3。它说明两个品牌的布局思路不同：星巴克集中在中心城区，瑞幸铺得更开。Power BI 那一段会把它画成条形图。",
+  "layout": "CONTENT"
+ },
+ {
+  "n": 40,
   "title": "两种常用的标准化",
   "body": "今天用最小最大。两种都保持原来的大小顺序",
   "other": "最小最大 Z 分数 公式 结果的范围 读法 适合",
@@ -306,7 +360,7 @@
   "layout": "CONTENT"
  },
  {
-  "n": 35,
+  "n": 41,
   "title": "咖啡数据：三列的大小相差几十倍",
   "body": "门店数 47 到 411，人口 73 万到 367 万，面积 34 到 1975 平方公里",
   "other": "Three columns, three scales",
@@ -315,7 +369,7 @@
   "layout": "CONTENT"
  },
  {
-  "n": 36,
+  "n": 42,
   "title": "标准化以后，三列用同一把尺",
   "body": "天河的门店数是 1，人口是 0.51，面积是 0.03 每一列里最大的区是 1，最小的区是 0，其余的区按比例落在中间",
   "other": "After min-max: all three on 0 to 1",
@@ -324,7 +378,7 @@
   "layout": "CONTENT"
  },
  {
-  "n": 37,
+  "n": 43,
   "title": "同一把尺上的两列可以相减",
   "body": "蓝色：门店的位置高于人口的位置 橙色：门店的位置低于人口的位置 天河 +0.49，越秀 +0.26 花都 −0.10，白云 −0.09 天河，越秀，海珠的门店，比按人口推算的多",
   "other": "Stores minus population, both normalized",
@@ -333,7 +387,7 @@
   "layout": "CONTENT"
  },
  {
-  "n": 38,
+  "n": 44,
   "title": "一个特别大的值会把其余的值压到一边",
   "body": "从化的比值 9.3 成了 1，其余十个区落在 0 到 0.46 之间 标准化之前先看分布：有离群值时，单独标出来，或改用 Z 分数",
   "other": "One outlier compresses the rest",
@@ -342,7 +396,7 @@
   "layout": "CONTENT"
  },
  {
-  "n": 39,
+  "n": 45,
   "title": "咖啡数据照样写：把 grades 换成 v_percap",
   "body": "411，1.00 377，0.91 47，0.00",
   "other": "01_data/sql/04_queries.sql",
@@ -351,7 +405,7 @@
   "layout": "CONTENT"
  },
  {
-  "n": 40,
+  "n": 46,
   "title": "Workbench 里的结果：多了 stores_01 和 pop_01 两列",
   "body": "stores_01 pop_01",
   "other": "1 2 MySQL Workbench 26 1   门店数的标准化值 2   人口的标准化值",
@@ -360,7 +414,7 @@
   "layout": "CONTENT"
  },
  {
-  "n": 41,
+  "n": 47,
   "title": "在 Excel 里写：一个公式往下拉",
   "body": "B 列是门店数，第 2 到 12 行是 11 个区 美元符号锁住行号 写在 C2，拖到 C12",
   "other": "Excel，WPS 表格",
@@ -369,7 +423,7 @@
   "layout": "CONTENT"
  },
  {
-  "n": 42,
+  "n": 48,
   "title": "练习：在这 6 行里做三件事",
   "body": "一，圈出要拿掉的行和字符 二，算三个区的人口密度（人 / 平方公里） 三，把三个密度标准化到 0 到 1",
   "other": "字段 字段1 字段2 字段3",
@@ -378,7 +432,7 @@
   "layout": "CONTENT"
  },
  {
-  "n": 43,
+  "n": 49,
   "title": "三件事写进论文，各是方法部分的一句话",
   "body": "清理 原始数据 2258 条，剔除其他品牌 1 条，保留 2257 条 计算 门店密度为门店数除以常住人口（万人） 标准化 各指标用最小最大法标准化到 0 至 1",
   "other": "做了什么 方法部分怎么写",

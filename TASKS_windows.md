@@ -204,3 +204,6 @@
   结果：
 - [ ] **F2** 把课上要打的 SQL 和要改的输入整理成一页 A4 的 `handout/cheatsheet.md`：五个动作各一句例子，四个视图的列，Grasshopper 的三个开关。
   结果：
+
+- [x] 两个教师操作的例子放进 MySQL（各一个库，各一个脚本）
+  结果：2026-12-02 在 Workbench 26 里跑通。`usda_food`：从 ers.usda.gov 下载的 food_table2.csv 原样装进 1372 行，视图 food_long、food_2015 和第二轮的 7 个数与讲义第 14 页逐个一致。`class_grades`：24 行，标准化结果 22 行。旧的 `practice` 库还留在 MySQL 里，脚本移到 `_previous_v1/`。
