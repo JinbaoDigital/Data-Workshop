@@ -1,4 +1,4 @@
--- 03_clean.sql  从 poi_raw 洗出 store。状态：未在 MySQL 上跑过。
+-- 03_clean.sql  从 poi_raw 洗出 store。状态：未在 MySQL 上跑过；条件已按 2026-12-02 取回的真实数据（2258 行）改过。
 -- 每一步先 SELECT 看一眼有多少行会受影响，再做下一步。原始表 poi_raw 始终不改。
 
 USE workshop;
@@ -7,6 +7,9 @@ USE workshop;
 SELECT COUNT(*) AS 行数, COUNT(DISTINCT id) AS 不同的id FROM poi_raw;
 SELECT brand_query, COUNT(*) AS n FROM poi_raw GROUP BY brand_query;
 SELECT typecode, type, COUNT(*) AS n FROM poi_raw GROUP BY typecode, type ORDER BY n DESC LIMIT 20;
+
+-- 高德的分类不可靠：同是瑞幸的门店，有的标咖啡厅 050500，有的标休闲餐饮 050400、甜品店、冷饮店，
+-- 还有标成公司、服装店、住宅小区的。所以不按分类筛，按店名里的品牌筛。
 
 -- 第 2 步  搜关键词会带回不相干的点，按名字看一遍
 --   搜 瑞幸咖啡 可能带回写字楼里的公司、停车场、自提柜
@@ -33,7 +36,8 @@ SELECT
   id,
   CASE
     WHEN name LIKE '%瑞幸%' OR LOWER(name) LIKE '%luckin%'    THEN '瑞幸'
-    WHEN name LIKE '%星巴克%' OR LOWER(name) LIKE '%starbucks%' THEN '星巴克'
+    WHEN name LIKE '%星巴克%' OR LOWER(name) LIKE '%starbucks%'
+      OR LOWER(name) LIKE '%starbuks%'                         THEN '星巴克'   -- 原始数据里有一家拼错的
     WHEN name LIKE '%库迪%' OR LOWER(name) LIKE '%cotti%'     THEN '库迪'
   END                                             AS brand,
   TRIM(MAX(name))                                 AS name,
@@ -45,8 +49,7 @@ SELECT
   CAST(MAX(lng_gcj) AS DECIMAL(10,6)), CAST(MAX(lat_gcj) AS DECIMAL(10,6)),
   CAST(MAX(lng_wgs) AS DECIMAL(10,6)), CAST(MAX(lat_wgs) AS DECIMAL(10,6))
 FROM poi_raw
-WHERE typecode LIKE '0505%'                         -- 高德分类 0505xx 是咖啡厅；先跑第 1 步核对实际返回的编码
-  AND TRIM(COALESCE(adname, '')) <> ''
+WHERE TRIM(COALESCE(adname, '')) <> ''
   AND TRIM(COALESCE(lng_gcj, '')) <> ''
   AND cityname LIKE '广州%'
 GROUP BY id, brand

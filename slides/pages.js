@@ -156,7 +156,7 @@ module.exports = ({ n }) => [
     highlight: [2, 3, 4],
     bullets: ["名字里没有品牌名的行", "看它们的 type 是什么", "决定留还是去"],
     caption: "01_data/sql/03_clean.sql 第 2 步",
-    notes: "清洗的第一件事是看，不是删。这句查出名字里不含三个品牌名的行。搜瑞幸咖啡，高德可能把同一栋楼里的公司、停车场、取餐柜也带回来。看过这 50 行，再决定用什么条件把它们筛掉。" },
+    notes: "清洗先看，后删。这句查出名字里不含三个品牌名的行，这份数据里有两行。一行是别家的咖啡店，搜瑞幸时被带了回来。另一行是星巴克，店名里的英文少拼了一个字母。前一行要去掉，后一行要留下，所以判断品牌的条件里要把这个错拼也算上。" },
 
   { t: "code", title: "空值有三种写法：NULL，空字符串，只有空格",
     lines: [
@@ -177,20 +177,20 @@ module.exports = ({ n }) => [
       "  WHEN name LIKE '%瑞幸%'",
       "    OR LOWER(name) LIKE '%luckin%'    THEN '瑞幸'",
       "  WHEN name LIKE '%星巴克%'",
-      "    OR LOWER(name) LIKE '%starbucks%' THEN '星巴克'",
+      "    OR LOWER(name) LIKE '%starbucks%'",
+      "    OR LOWER(name) LIKE '%starbuks%'  THEN '星巴克'",
       "  WHEN name LIKE '%库迪%'",
       "    OR LOWER(name) LIKE '%cotti%'     THEN '库迪'",
       "END AS brand",
     ],
-    highlight: [7],
-    bullets: ["店名各写各的", "分组要一个统一的词", "对不上的得到 NULL，被筛掉"],
+    highlight: [5],
+    bullets: ["店名各写各的", "有一家把 Starbucks 拼错了", "分组要一个统一的词", "对不上的得到 NULL，被筛掉"],
     caption: "01_data/sql/03_clean.sql 第 4 步",
     notes: "原始数据里的店名五花八门，有中文有英文，有的带分店名。要按品牌分组，就需要一列只有三个取值的 brand。CASE WHEN 从上往下判断，哪一条对上就用哪个词。三条都对不上的行 brand 是 NULL，后面一起筛掉。" },
 
   { t: "table", title: "从 " + n("raw_rows") + " 行洗到 " + n("store_rows") + " 行，每去掉一行都说得出原因",
     header: ["去掉的原因", "条件", "写在哪"],
     rows: [
-      ["分类不是咖啡厅", "typecode LIKE '0505%'", "WHERE"],
       ["没有行政区或坐标", "TRIM(…) <> ''", "WHERE"],
       ["不在广州", "cityname LIKE '广州%'", "WHERE"],
       ["同一个 id 出现两次", "GROUP BY id", "GROUP BY"],
@@ -198,7 +198,7 @@ module.exports = ({ n }) => [
     ],
     colW: [3.8, 5.0, 2.6], mono: [1, 2],
     below: ["一共去掉 " + n("dropped_rows") + " 行，原始表 poi_raw 一行没动"],
-    notes: "这是整段清洗的账。五个条件各去掉一些行，最后留下的写进 store。原始表没有改，随时可以改条件重新洗一遍。做研究时这张表要写进方法部分，别人才知道你的门店数是怎么来的。" },
+    notes: "这是整段清洗的账。四个条件各去掉一些行，最后留下的写进 store。原始表没有改，随时可以改条件重新洗一遍。做研究时这张表要写进方法部分，别人才知道你的门店数是怎么来的。" },
 
   { t: "table", title: "SQL 今天只用五个动作",
     header: ["动作", "关键词", "用中文说"],
