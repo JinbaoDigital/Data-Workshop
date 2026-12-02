@@ -1,4 +1,4 @@
--- 03_clean.sql  从 poi_raw 洗出 store。状态：未在 MySQL 上跑过；条件已按 2026-12-02 取回的真实数据（2258 行）改过。
+-- 03_clean.sql  从 poi_raw 洗出 store。状态：第 4 步（写入 store）已在 Windows 验证 2026-12-02（MySQL 8.4.9，Workbench 26.10）：2258 行留下 2257 行，瑞幸 1314，库迪 587，星巴克 356。其余几步的查询还没逐条跑。
 -- 每一步先 SELECT 看一眼有多少行会受影响，再做下一步。原始表 poi_raw 始终不改。
 
 USE workshop;

@@ -11,6 +11,17 @@
 
 ---
 
+## 2026-12-02 进度（云端 Claude 直接在这台机器上做的）
+
+- 高德取数完成：poi_raw 2258 行。坐标换算和 OSM 路网对过（换算后到最近主干路的中位距离 74 米，不换算 157 米）。
+- MySQL：Configurator 跑过后服务才起来（之前报 10061）。Workbench 26.10 建了连接 Workshop，01_schema、02a、02b、清洗、六个视图、reader 账号都已跑通，数字和预先算的一致：store 2257（瑞幸 1314，库迪 587，星巴克 356），v_flow 33 行，区名全部对得上人口表。
+- **Workbench 26 没有 CSV 导入向导**，改成用 INSERT 脚本（File，Open，Run Script）。课件里原来写导入向导的两页要重写。
+- Rhino 8（评估版）：Rhino MCP 接上了。路网 12597 条线、门店点、热力网格在 Rhino 里 3.3 秒建完并出图。视窗的显示模式要用 SetDisplayMode 命令切，直接改属性不生效。
+- 截图已有 12 张在 slides/assets/shots/（wb_00 到 wb_03）。
+- 这台机器上另有 Documents\Workshop\_run\（不在仓库里）：跑数据用的 CSV、SQL 和测试图。
+
+---
+
 从上往下做。每做完一项：勾上方框，在 `结果：` 后面写一两行实际情况，commit，push。
 卡住超过 15 分钟的，写清楚卡在哪，跳到下一项不依赖它的任务，并告诉教师。
 

@@ -1,4 +1,7 @@
 -- 02_load.sql  把三份 CSV 导进三张表。状态：未在 MySQL 上跑过。
+-- 注意：Workbench 26.x 已经没有 Table Data Import Wizard（表的右键菜单里只有 Select Rows、Copy to Clipboard、Send to SQL Editor、Drop Table）。
+-- 课上改用 02a_data_poi_raw.sql 和 02b_data_district.sql：File，Open，Run Script。这两个文件已在 Windows 验证 2026-12-02，poi_raw 2258 行约 2 秒。
+-- 下面的 LOAD DATA 写法留作参考。
 --
 -- 课上用的做法（不用改任何设置）：
 --   Workbench 左侧 Schemas，展开 workshop，在表名上右键，Table Data Import Wizard，
