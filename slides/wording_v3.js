@@ -2,9 +2,9 @@
  * wording_v3.js — 第三版课件的页面文字（2026-12-02 教师定）。
  * 规则：页面上放词和数，句子进备注。标题是一个术语、命令名、软件里的名字或数据的名字。
  *       页面上没有设问、目标、口号、冒号两段式、对同学说的话。
- * 做法：各段的 pages_*.js 保持原样（第二版的课件还要用），这里按原标题的开头逐页对上，再改。
+ * 做法：各段的 pages_*.js 保持原样（第二版的课件还要用），这里按原标题的开头逐页对上（不看先后），再改。
  *       改掉的原文自动接到这一页的备注后面，一个字都留着。
- *   old    原标题的开头，按顺序往后找
+ *   old    原标题的开头
  *   title  新标题          sub    分隔页的小字（null 去掉）
  *   below  表下面的小字，默认去掉；KEEP 保留原样
  *   header, rows, cells [[行, 列, 字]], dropCol    表格
@@ -119,7 +119,6 @@ const W = [
   { old: "标准化写成 SQL", title: "标准化的查询", bullets: ["OVER ()：全表的最小和最大", "行数不变", "22 行"] },
   { old: "22 行结果", title: "hours_01，grade_01", quals: { 0: "0 到 1" } },
   { old: "标准化以前只看得见成绩", title: "标准化前后", lines: [], cite: null },
-  { old: "咖啡数据做同样的三件事", title: "咖啡数据", sub: null },
   { old: "无效数据常见的五种样子", title: "无效数据", header: ["类型", "表现", "处理"],
     cells: [[0, 2, "NULL"], [1, 1, "空"], [1, 2, "NULL"], [2, 1, "不可见"], [2, 2, "TRIM，NULL"], [3, 1, "多行列名"], [3, 2, "保留一行"], [4, 2, "剔除"]] },
   { old: "单位和写法先统一", title: "单位与写法", header: ["情形", "例子", "统一"],
@@ -127,14 +126,9 @@ const W = [
   { old: "咖啡数据：八爪鱼采回来的人口表", title: "人口表" },
   { old: "19 行里有 11 行是区", title: "表头与合计", below: ["列名：district，area_km2，population_10k"] },
   { old: "区名前面有两个不换行空格", title: "不换行空格 U+00A0", lines: [] },
-  { old: "空值的三种写法一起数", title: "空值", bullets: ["NULL，空字符串，空格", "TRIM：首尾空格", "商圈为空：475 家"] },
-  { old: "CASE WHEN 把一个品牌的几种写法", title: "CASE WHEN", bullets: ["中文，英文，分店名", "Starbuks：1 家", "取值：瑞幸，星巴克，库迪"] },
-  { old: "清理的账", title: "清理的结果", header: ["检查", "条件", "剔除"] },
   { old: "两轮处理各有一个目标", title: "两轮处理", header: ["", "目标", "结果", "工具"],
     cells: [[0, 2, "一行一个观测，一列一个变量"], [1, 2, "新增一列"]], below: ["第一轮存成表，第二轮存成视图"] },
   { old: "咖啡数据第一轮", title: "store", below: (n) => [`${n("store_rows")} 行，12 列`] },
-  { old: "咖啡数据第二轮", title: "每万人门店数" },
-  { old: "换一个分母，排名跟着变", title: "门店数，每万人门店数" },
   { old: "第二轮的第二个量", title: "瑞幸与星巴克的比值" },
   { old: "两种常用的标准化", title: "最小最大，Z 分数",
     cells: [[1, 2, "约 −3 到 3"], [2, 0, "含义"], [2, 1, "区间内的位置"], [2, 2, "距平均值的标准差数"], [3, 0, "用途"], [3, 1, "多列同轴"], [3, 2, "离群值"]] },
@@ -330,12 +324,10 @@ const cjk = (s) => (s.match(/[一-鿿]/g) || []).length;
 module.exports = (pages, ctx) => {
   const n = ctx.n, val = (v) => (typeof v === "function" ? v(n) : v);
   const plan = new Map();
-  let k = 0;
-  for (const e of W) {
-    let i = k;
-    while (i < pages.length && !(pages[i].t !== "plate" && (pages[i].title || "").startsWith(e.old))) i++;
-    if (i >= pages.length) throw new Error("wording_v3：找不到原标题 " + e.old);
-    plan.set(i, e); k = i + 1;
+  for (const e of W) {   // 每条找第一张还没对上的页，所以页的先后可以调，同名的两页按这里的先后对
+    const i = pages.findIndex((p, j) => !plan.has(j) && p.t !== "plate" && (p.title || "").startsWith(e.old));
+    if (i < 0) throw new Error("wording_v3：找不到原标题 " + e.old);
+    plan.set(i, e);
   }
   const out = [], report = [];
   pages.forEach((p, i) => {

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Grasshopper Python 3 脚本元件：读 fetch_osm_area.py 写的 osm_area_*.json，生成一小块城市的体块底图。Rhino 8。
 
-状态：脚本本身已在 Windows 验证 2026-12-02（Rhino 8，香港中环 800 米，1449 栋，三种上色都出图）。
-      那次是在 Rhino 的 Python 里直接跑的；放进 Grasshopper 元件、接端口这一步还没做。只用标准库。
+状态：已在 Windows 验证 2026-12-02（Rhino 8，香港中环 800 米，1449 栋，三种上色都出图）。
+      放进 Grasshopper 的 Python 3 Script 元件也跑通了，搭好的档是 osm_city.gh。只用标准库。
 
 元件设置
   输入

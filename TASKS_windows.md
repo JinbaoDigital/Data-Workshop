@@ -219,3 +219,10 @@
 
 - [x] SQL 入门三个脚本：`01_data/sql/09a，09b，09c_sql_basics.sql`
   结果：2026-12-02 在 Workbench 26.10 里逐句执行（Ctrl+Shift+Enter），23 步各截一张图，存 `slides/assets/shots/sb_*.jpg`。练习库 `sql_basics` 留在 MySQL 里，表 shop 现在是 8 行 7 列（多了 note 列）。
+
+### 2026-12-02 19:30 补记：osm_city.gh 搭好了，课件加了四页 Grasshopper 的接法
+
+- `04_poi_gh/osm_city.gh`：一个 Python 3 Script 元件（osm_city.py，4 输入 8 输出），File Path，mode 和 default_h 两个滑杆，poi_kind 面板，两个 Custom Preview，一个 Colour Swatch，info 面板。用 Rhino MCP 写脚本搭的。在 Grasshopper 里跑出 1449 个体块，没有报错。
+- 档里 File Path 存的是这台机器上 `_run/osm_hk/01_data/raw/` 的路径。换一台电脑要在 File Path 上点右键重新选文件，或者把线断开让脚本自己找 `.gh` 上一层的 `01_data/raw`。
+- 截图：`gh_city_01_editor.jpg` 是屏幕截图（Maths 标签，Script 一组，Script Editor）；`gh_city_02a/02b/03/04` 是画布导出的图。Grasshopper 界面是英文的。
+- 没有截：放大画布以后端口旁边的加号减号，File Path 的右键菜单。这两步现在只写在备注里。
