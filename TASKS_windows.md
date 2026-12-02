@@ -160,6 +160,16 @@
 - Power BI 的整窗截图放进页面后字很小，右边字段栏看不清；要不要改成只裁右半边，等教师看过再定。
 - `build_deck.js --list`：缺截图 3 张（都是教师的占位），有图没有红框 0 张，缺数字 0 个。
 
+### 2026-12-02 15:10 补记：第三版第 4 段（数据整理）样稿
+
+- `slides/pages_s4.js`，30 页，单独建成 `第4段_数据整理_样稿.pptx`（`PAGES=./pages_s4 OUT=… node build_deck.js`）。
+- `build_deck.js` 加了 `case` 页类型：大图，中文标题，英文小字，重点句浅黄底黑框。`slides/lib/` 没动。
+- 图在 `slides/assets/cases/`，由 `slides/make_s4_assets.py` 生成：刘再行讲义第 13 到 15 页裁的四张，咖啡数据自己画的五张，数在 `s4_numbers.csv`。
+- 标准化的 SQL（`MIN() OVER ()`）在 Workbench 跑通：11 行，天河 1.00，白云 0.91，从化 0.00，和 Python 算的一致。已写进 `04_queries.sql`。截图 `wb_norm_result.jpg`。
+- Excel 那一页的公式没有在 Excel 里试过。
+- 讲义第 14 页 糖摄入比重 的算法，讲义上没写公式，课件里只说 在第一轮的表上再算一步，没有替它补公式。
+- 文字检查：禁用写法 0，没有 OVER。页面正文里的否定词扫过一遍，只剩术语里的（无效数据，不换行空格）。
+
 ## E. 课件和检查（约 1 小时）
 
 - [ ] **E1 建课件**。`node slides/build_deck.js --list`：缺截图 0，缺红框 0，缺数字 0。

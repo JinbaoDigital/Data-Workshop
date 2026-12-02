@@ -16,7 +16,9 @@ const AD = require("./lib/academic_deck");
 
 const HERE = __dirname;
 const SHOTS = path.join(HERE, "assets", "shots");
-const OUT = path.join(HERE, "..", "数据工作坊_课件.pptx");
+const CASES = path.join(HERE, "assets", "cases");
+const PAGES = process.env.PAGES || "./pages";
+const OUT = path.join(HERE, "..", process.env.OUT || "数据工作坊_课件.pptx");
 
 // ---- numbers
 const N = fs.existsSync(path.join(HERE, "numbers.json")) ? JSON.parse(fs.readFileSync(path.join(HERE, "numbers.json"), "utf8")) : {};
@@ -128,6 +130,41 @@ const draw = {
     return s;
   },
 
+  // 案例页：《信息化时代》的版式。大图为主，中文标题，英文小字，重点句浅黄底黑框。
+  //   { t:"case", title, en, img, wide, lines, key, cite, notes }   img 在 assets/cases/
+  case(p) {
+    const s = d.content(p.title, p.notes, "case");
+    let y = G.top;
+    if (p.en) { d.text(s, G.L, G.top - 0.12, G.R - G.L, 0.32, p.en, { size: SIZE.label, color: d.COL.grey, body: false }); y += 0.38; }
+    const LH = (t, w, size) => AD.nLines(t, size, w) * Math.round(size * 1.3) / 72;
+    const keyBox = (x, yy, w) => {
+      const h = LH(p.key, w - 0.4, SIZE.body) + 0.3;
+      s.addShape(d.pres.shapes.RECTANGLE, { x, y: yy, w, h, fill: { color: "FFF6CC" }, line: { color: AD.TOK.ink, width: 1 }, objectName: "key" });
+      d.text(s, x + 0.2, yy + 0.15, w - 0.4, h - 0.3, p.key, { size: SIZE.body, bold: true });
+      return h;
+    };
+    const img = p.img ? path.join(CASES, p.img) : null;
+    if (img && !fs.existsSync(img)) { missingShots.push("cases/" + p.img); }
+    const has = img && fs.existsSync(img);
+    if (p.wide || !has) {
+      const below = (p.lines || []).reduce((a, t) => a + LH(t, G.R - G.L, SIZE.body) + 0.12, 0) + (p.key ? LH(p.key, G.R - G.L - 0.4, SIZE.body) + 0.45 : 0);
+      if (has) {
+        const sz = AD.pngSize(img), bw = G.R - G.L, bh = G.bottom - y - below - 0.1, k = Math.min(bw / sz.w, bh / sz.h);
+        s.addImage({ path: img, x: G.L, y, w: sz.w * k, h: sz.h * k, objectName: p.img }); y += sz.h * k + 0.2;
+      } else if (p.img) { placeholder(s, p.img, G.L, y, G.R - G.L, 2.5); y += 2.7; }
+      for (const t of p.lines || []) { const h = LH(t, G.R - G.L, p.big ? SIZE.display : SIZE.body); d.text(s, G.L, y, G.R - G.L, h + 0.05, t, { size: p.big ? SIZE.display : SIZE.body }); y += h + (p.big ? 0.3 : 0.12); }
+      if (p.key) keyBox(G.L, y + 0.1, G.R - G.L);
+    } else {
+      const sz = AD.pngSize(img), bw = G.figW, bh = G.bottom - y, k = Math.min(bw / sz.w, bh / sz.h);
+      s.addImage({ path: img, x: G.L, y, w: sz.w * k, h: sz.h * k, objectName: p.img });
+      let ty = y;
+      for (const t of p.lines || []) { const h = LH(t, G.textW, SIZE.body); d.text(s, G.textX, ty, G.textW, h + 0.05, t, { size: SIZE.body }); ty += h + 0.18; }
+      if (p.key) keyBox(G.textX, ty + 0.15, G.textW);
+    }
+    if (p.cite) d.cite(s, p.cite);
+    return s;
+  },
+
   // 流程图：三个来源，MySQL，三种输出。原生形状，没有图片。
   pipeline(p) {
     return d.diagram({ title: p.title, notes: p.notes }, (s) => {
@@ -153,7 +190,7 @@ const draw = {
 };
 
 (async () => {
-  const pages = require("./pages")({ n });
+  const pages = require(PAGES)({ n });
   for (const p of pages) {
     if (!draw[p.t]) throw new Error("pages.js 里有不认识的页类型：" + p.t);
     draw[p.t](p);

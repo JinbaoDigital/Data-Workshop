@@ -92,3 +92,12 @@ FROM store s
 LEFT JOIN (SELECT district FROM store GROUP BY district ORDER BY COUNT(*) DESC LIMIT 6) t
        ON t.district = s.district
 GROUP BY s.brand, IF(t.district IS NULL, '其他', s.district);
+
+-- ───── 标准化（最小最大法）。已在 Windows 验证 2026-12-02（MySQL 8.4.9）：11 行，天河 1.00，白云 0.91，从化 0.00 ─────
+-- OVER () 的意思：在所有行上取最小值和最大值，同时保留每一行
+SELECT district, stores,
+       ROUND((stores - MIN(stores) OVER ()) / (MAX(stores) OVER () - MIN(stores) OVER ()), 2) AS stores_01,
+       population_10k,
+       ROUND((population_10k - MIN(population_10k) OVER ()) / (MAX(population_10k) OVER () - MIN(population_10k) OVER ()), 2) AS pop_01
+FROM v_percap
+ORDER BY stores DESC;
