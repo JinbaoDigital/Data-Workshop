@@ -141,6 +141,19 @@
 - 导出对话框里有 导出到数据库、MySql 这一项，没试。
 - 截图 `bzy_02` 到 `bzy_07`。**首页那张会露出八爪鱼账号名，没存；逐步截图时要遮掉。**
 
+### 2026-12-02 14:00 补记：课件按实际操作重写，第二版建出来了
+
+- `slides/pages.js` 整份重写（上一版在 `_previous_v1/`）：70 页。去掉趋势图、导入向导、最近邻连线那几页；加了 Workbench 新建连接、INSERT 脚本装数据、只读账号、Power BI 直连五步和比值图的两处坑、RAWGraphs 实际的三步、Grasshopper 画布、坐标偏移对照、热力图、radius 对照、改 SQL 换品牌、八爪鱼六步和采回来的脏表。附录 A3 换成实际遇到的五个报错。
+- `build_deck.js` 的流程图改成：高德和年鉴进 MySQL，OSM 直接给 Grasshopper。`slides/lib/` 没动。
+- `qa_text.py`：禁用写法全为 0，没有 OVER。用 LibreOffice 转 PDF 看过缩略图，没有溢出。**没有在 PowerPoint 里打开看过。**
+- 还缺 3 张图，都是留给教师的占位：`amap_01_console`、`amap_02_key`、`bzy_01_home`（八爪鱼首页会露出账号名，要遮）。
+- **26 张图还没有红框 .json**，现在是小图加图例的版式；加了红框以后会换成大图带编号的版式。
+- Power BI 直连版存为 `02_powerbi/workshop_mysql.pbix`，逐步截图 `pbi_06` 到 `pbi_12`。
+- Grasshopper：`gh_01_canvas.png`（用 GenerateHiResImage 导出再拼的）、`gh_view_wgs/gcj.png`、`gh_heat_r300/r1500.png`。
+- RAWGraphs 的三张步骤图是 1057 像素宽的低清图（当时浏览器窗口放不大），导出 SVG 那一步没有截。
+- `shots.tsv` 按新页清单重新生成。
+- 课前通知出了更新版 `00_prep/课前通知_v2.docx/.pdf`：加了第 6 项 MySQL Connector/NET 8.4.0 和运行 MySQL Configurator 的提醒。原版没动。发不发由教师定。
+
 ## E. 课件和检查（约 1 小时）
 
 - [ ] **E1 建课件**。`node slides/build_deck.js --list`：缺截图 0，缺红框 0，缺数字 0。

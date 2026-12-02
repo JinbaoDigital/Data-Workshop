@@ -140,11 +140,14 @@ const draw = {
       const link = (x1, y1, x2, y2) => s.addShape(d.pres.shapes.LINE, { x: x1, y: Math.min(y1, y2), w: x2 - x1, h: Math.abs(y2 - y1), flipV: y2 < y1,
         line: { color: AD.TOK.grey, width: 1, endArrowType: "triangle" }, objectName: "link" });
       const ys = [1.95, 3.45, 4.95], h = 1.15, wS = 3.2, wM = 2.9, xS = G.L, xM = 5.2, xO = 9.5, wO = G.R - xO;
-      [["高德开放平台", "门店位置  poi_raw"], ["统计年鉴，普查公报", "各区人口  district"], ["公司季度财报", "门店数变化  brand_quarter"]]
-        .forEach(([t, sub], i) => { node(xS, ys[i], wS, h, t, sub); link(xS + wS, ys[i] + h / 2, xM, ys[1] + h / 2); });
-      node(xM, ys[0], wM, ys[2] + h - ys[0], "MySQL", "导入\n清洗\n连接\n查询\n\n一张干净的门店表\n五个视图", true);
-      [["Power BI", "占比，结构，趋势"], ["RAWGraphs", "流向"], ["Grasshopper", "地图"]]
-        .forEach(([t, sub], i) => { node(xO, ys[i], wO, h, t, sub); link(xM + wM, ys[1] + h / 2, xO, ys[i] + h / 2); });
+      const mid = (ys[0] + ys[1] + h) / 2;
+      [["高德开放平台", "门店位置  poi_raw"], ["统计年鉴，八爪鱼采集", "各区人口  district"]]
+        .forEach(([t, sub], i) => { node(xS, ys[i], wS, h, t, sub); link(xS + wS, ys[i] + h / 2, xM, mid); });
+      node(xS, ys[2], wS, h, "OpenStreetMap", "路网和河流  osm_base.json");
+      link(xS + wS, ys[2] + h / 2, xO, ys[2] + h / 2);
+      node(xM, ys[0], wM, ys[1] + h - ys[0], "MySQL", "导入，清洗，连接，查询\n\n一张干净的门店表\n九个视图", true);
+      [["Power BI", "占比，结构，比值"], ["RAWGraphs", "流向"], ["Grasshopper", "点图，热力图"]]
+        .forEach(([t, sub], i) => { node(xO, ys[i], wO, h, t, sub); link(xM + wM, mid, xO, ys[i] + h / 2 - (i === 2 ? 0.25 : 0)); });
     });
   },
 };
