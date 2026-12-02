@@ -3,6 +3,7 @@
  *   PAGES=./pages_s12 OUT=第1-2段_为什么和是什么_样稿.pptx node build_deck.js
  * 案例和图来自《信息化时代：面对数据的囚笼》第 2 到 69 页（assets/cases/a_NN.jpg，NN 是原页码），
  * 自己画的两张图由 make_s12_assets.py 生成。事实和年份 2026-12-02 联网核对过，出处写在每页的 cite 里。
+ * 版式：案例页写成 case，文件末尾统一转成 plate（整页图，下面一行灰色出处）。
  * 写法：页面上用陈述句，提问和答案放备注。这两段主要供课后阅读，备注写成能独立读懂的一段话。
  */
 "use strict";
@@ -519,13 +520,12 @@ module.exports = ({ n }) => {
     lines: ["数据集，字段，数据项，值", "N，O，Q", "来源，日期，单位，坐标系"],
     notes: "这四句话下午都会用到。建表的时候定行和列，写类型。选图表的时候看每个字段是 N、O 还是 Q。交作业和写论文的时候，把元数据那张表填好放在数据旁边。" },
 ];
-  // 第 1 段用《信息化时代》原来的版式：整页图撑满，下面一行灰色的出处，讲解全部在备注里
-  const s2 = pages.findIndex((p) => p.t === "divider" && p.title === "数据是什么");
+  // 两段都用《信息化时代》原来的版式：整页图撑满，下面一行灰色的出处，讲解全部在备注里
   const own = { "s1_data_growth.png": 1, "s1_datasaurus.png": 1 };
   const plate = (p) => {
     if (p.t === "conclusions" || p.title === "一个泽字节有多大") return null;
     if (p.t !== "case") return p;
     return { t: "plate", img: own[p.img] ? p.img : p.img.replace(/^a_/, "full_"), ref: p.cite, title: p.title, notes: p.notes };
   };
-  return pages.map((p, i) => (i < s2 ? plate(p) : layout(p))).filter(Boolean);
+  return pages.map(plate).filter(Boolean);
 };
