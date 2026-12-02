@@ -124,3 +124,4 @@
 - 开场的 四个问题 换成一张 内容 表。时间表（五段各多少分钟）和 这份课件有两种页 两页没有放进第三版：时间等教师定了课上和课后各做哪些再加。采集前的检查 和 采集的边界 内容重复，留后一页。合并稿 219 页，上一稿存在 `_previous_v3/`。
 - 2026-12-02 教师定：咖啡数据的清理、计算、标准化放到数据进了 MySQL 之后（数据库一段里，行数核对之后）。第 4 段只留美国食物表和成绩表两个示范。和第二版重复的五页不再放两遍。
 - 2026-12-02 教师定：香港底图一段要教怎么在 Grasshopper 里接。加四页：Python 3 Script 和 Script Editor，端口，输入，输出与预览。搭好的档 `04_poi_gh/osm_city.gh`。合并稿 217 页。
+- 2026-12-02 教师定：香港底图重搭，照同济（DigitalFUTURES 2026 W18，`scott-lbx/ws-df26-w18` 的 `03_gh_osm`）的教法。学生自己从 openstreetmap.org 导出 `.osm` 文件，课件里有网页的截图。Python 只做两件事，分成两个元件：`osm_read.py` 读数据，`osm_project.py` 对齐坐标系。几何、高度、上色全部用 Grasshopper 自带的元件。搭好的档 `04_poi_gh/osm_native.gh`，示例数据 `01_data/raw/osm_export_hk_central_20261202.osm`。旧的 `osm_city.py`、`osm_city.gh` 和接口取数的几页不放进课件，文件留着。合并稿 218 页。

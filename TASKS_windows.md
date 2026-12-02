@@ -226,3 +226,14 @@
 - 档里 File Path 存的是这台机器上 `_run/osm_hk/01_data/raw/` 的路径。换一台电脑要在 File Path 上点右键重新选文件，或者把线断开让脚本自己找 `.gh` 上一层的 `01_data/raw`。
 - 截图：`gh_city_01_editor.jpg` 是屏幕截图（Maths 标签，Script 一组，Script Editor）；`gh_city_02a/02b/03/04` 是画布导出的图。Grasshopper 界面是英文的。
 - 没有截：放大画布以后端口旁边的加号减号，File Path 的右键菜单。这两步现在只写在备注里。
+
+### 2026-12-02 20:00 补记：香港底图改成 .osm 文件加原生元件
+
+- 数据：`01_data/raw/osm_export_hk_central_20261202.osm`，从 api.openstreetmap.org 按范围 114.1530，22.2775，114.1630，22.2865 取的，和网页上点 导出 得到的是同一个文件。node 18275，way 4254，relation 660，12 MB。
+- `04_poi_gh/osm_read.py`、`osm_project.py`：已在 Windows 验证 2026-12-02（Rhino 8）。建筑 719 栋：有 height 的 53，只有层数的 248，都没有的 418。道路 2702 条。GCJ-02 换回 WGS-84 的结果和 `01_data/scripts/coord.py` 一致。
+- `04_poi_gh/osm_native.gh`：两个 Python 元件各用两次，其余是原生元件（File Path，Panel，Number，Number Slider，Construct Point，Partition List，PolyLine，Replace Nulls，Multiplication，Null Item，Pick'n'Choose，Graft Tree，Unit Z，Extrude，Cap Holes，Gradient，Custom Preview，Colour Swatch）。719 个体块，高度逐个核对过。用 Rhino MCP 写脚本搭的。
+- 试过用 Replace Nulls 把 height 的空值按位置换成层数估的高度：它不按位置对应，结果是错的。改用 Null Item 加 Pick'n'Choose。
+- 有 2 栋楼的 building:levels 是 0，Extrude 对它们报 Cannot extrude，元件显示橙色。没有处理，备注里写了。
+- 截图：网页三张是云端浏览器截的（界面中文）；Grasshopper 八张是画布导出的图；Rhino 视窗五张是 ViewCapture。没有带 Grasshopper 视窗边框的屏幕截图，也没有截右键菜单（List Access，Select one existing file）。
+- 档里 File Path 存的是这台机器 `_run/osm_export/map.osm` 的路径，换电脑要右键重新选。
+- 没有做：水面，绿地，咖啡店的点；按到咖啡店的距离上色；把高德门店叠到这张底图上。
