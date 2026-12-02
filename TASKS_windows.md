@@ -216,3 +216,6 @@
 - [ ] 论文里的公式：`01_data/sql/08_paper_formulas.sql`
   结果：2026-12-02 三个查询用只读账号 reader 经 pymysql 在 MySQL 8.4.9 里跑通（33，11，3 行；最近邻那个约 3 秒）。数字已写进课件。
   还没做：在 Workbench 里打开执行并截图。Spacematrix 那一个是 Python 算的（`slides/make_paper_assets.py`），没有 SQL。
+
+- [x] SQL 入门三个脚本：`01_data/sql/09a，09b，09c_sql_basics.sql`
+  结果：2026-12-02 在 Workbench 26.10 里逐句执行（Ctrl+Shift+Enter），23 步各截一张图，存 `slides/assets/shots/sb_*.jpg`。练习库 `sql_basics` 留在 MySQL 里，表 shop 现在是 8 行 7 列（多了 note 列）。

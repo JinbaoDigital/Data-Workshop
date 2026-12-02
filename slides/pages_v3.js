@@ -11,6 +11,7 @@ module.exports = (ctx) => {
   const cut3 = s03.findIndex((p) => p.t === "divider" && p.title === "选题与取数");
   const at = (t, title) => { const i = v2.findIndex((p) => p.t === t && (!title || p.title === title)); if (i < 0) throw new Error("找不到：" + (title || t)); return i; };
   const iDb = at("divider", "数据库"), iChart = at("divider", "图表"), iMap = at("divider", "地图"), iEnd = at("conclusions"), iRef = at("references");
+  const iRun = v2.findIndex((p) => (p.title || "").startsWith("Run 有两种")); if (iRun < 0) throw new Error("找不到 Run 有两种 那一页");
   if (cut3 < 0) throw new Error("找不到分段的位置");
   // 2026-12-02 教师定：案例只留和操作直接有关的十几页，其余不放进合并稿（各段的 pages_s*.js 里还在）
   const KEEP = new Set(["full_14.jpg", "full_15.jpg", "s1_datasaurus.png", "full_25.jpg", "full_26.jpg", "full_27.jpg",
@@ -25,9 +26,9 @@ module.exports = (ctx) => {
   });
   return [
     ...trim(s03.slice(0, cut3)), ...trim(s12), ...trim(s03.slice(cut3)), ...s4,
-    v2[iDb], ...trim(x.db), ...v2.slice(iDb + 1, iChart),
+    v2[iDb], ...trim(x.db), ...v2.slice(iDb + 1, iRun + 1), ...x.sqlb, ...v2.slice(iRun + 1, iChart),
     v2[iChart], ...trim(x.chart), ...v2.slice(iChart + 1, iMap), ...trim(x.stage),
-    v2[iMap], ...trim(x.map, true), ...v2.slice(iMap + 1, iEnd), ...x.hk, ...x.paper, ...trim(x.tail),
+    v2[iMap], ...trim(x.map, true), ...x.hk, ...v2.slice(iMap + 1, iEnd), ...x.paper, ...trim(x.tail),
     ...v2.slice(iEnd, iRef + 1), x.refs,   // 附录不放进第三版，第二版里还在
   ];
 };

@@ -1,0 +1,128 @@
+{
+ "ifc2": {
+  "id": 25589595,
+  "n_pts": 25,
+  "first_lonlat": [
+   114.1593497,
+   22.2849925
+  ],
+  "first_xy": [
+   138.9,
+   343.9
+  ],
+  "height": 415.8,
+  "levels": 90.0,
+  "h_src": "height",
+  "kind": "yes",
+  "area": 2935
+ },
+ "kinds": [
+  [
+   "yes",
+   714
+  ],
+  [
+   "commercial",
+   256
+  ],
+  [
+   "apartments",
+   231
+  ],
+  [
+   "residential",
+   43
+  ],
+  [
+   "roof",
+   38
+  ],
+  [
+   "office",
+   30
+  ]
+ ],
+ "roads": [
+  [
+   "footway",
+   2043
+  ],
+  [
+   "service",
+   531
+  ],
+  [
+   "secondary",
+   389
+  ],
+  [
+   "tertiary",
+   194
+  ],
+  [
+   "primary",
+   90
+  ],
+  [
+   "unclassified",
+   85
+  ]
+ ],
+ "pois": [
+  [
+   "restaurant",
+   262
+  ],
+  [
+   "cafe",
+   61
+  ],
+  [
+   "bank",
+   50
+  ],
+  [
+   "subway_entrance",
+   36
+  ],
+  [
+   "fast_food",
+   32
+  ],
+  [
+   "convenience",
+   27
+  ],
+  [
+   "library",
+   2
+  ],
+  [
+   "school",
+   1
+  ],
+  [
+   "station",
+   1
+  ]
+ ],
+ "named": 737,
+ "pts_total": 16243,
+ "keys": [
+  "name",
+  "center",
+  "radius",
+  "fetched_at",
+  "source",
+  "license",
+  "level_m",
+  "buildings",
+  "roads",
+  "water",
+  "green",
+  "pois",
+  "height_coverage"
+ ],
+ "source": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+ "bytes": 1245836
+}
