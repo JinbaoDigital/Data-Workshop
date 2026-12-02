@@ -257,3 +257,11 @@
 - 范围内 23 家门店（瑞幸 12，星巴克 8，库迪 3）是在云端按 `store.csv` 的 WGS 坐标数的，没有在 Grasshopper 里逐个核对。
 - 档里 File Path 存的是 `_run/osm_export/` 下的路径，换电脑要重新选两个文件。
 - Spacematrix 改用 `osm_export_hk_central_20261202.osm`，正中间 1 公里见方，5 × 5 个格子：GSI 0.35，FSI 4.19，L 11.9，OSR 0.15，最高一格 10.7。原来是接口取的 800 米圆（0.32，3.69，11.6，0.18）。
+
+### 2026-12-02 21:20 补记：广州天河，门店对地铁口，原生元件的热力图
+
+- 数据：`01_data/raw/osm_export_gz_tianhe_20261202.osm`（范围 113.3100，23.1175，113.3393，23.1445；node 36802，建筑 2024，道路 3298，地铁口 56）。从 api.openstreetmap.org 直接取到，没有超过 50000 个 node 的上限。
+- `04_poi_gh/gz_tianhe.gh`：115 个元件，解算约 5 秒，没有报错。范围内门店 154 家（瑞幸 79，星巴克 47，库迪 28），和云端按 store.csv 算的一致。到最近地铁口的平均距离 290，281，309 米（瑞幸，星巴克，库迪）；中位数 227，194，247 米是把 Cull Pattern 的输出取出来另算的。热力图每格最多 17 家。
+- 更正：之前那版 `osm_native_gz.gh`（广州北京路）读的是 `_run/store.csv`，那个文件只有 9 列，倒数第 4 列是 WGS 坐标，又被当成 GCJ 换了一次，点的位置是错的。那两页已经从课件里拿掉，`osm_native_gz.gh` 不要用。现在读的是仓库里的 `01_data/clean/store.csv`（12 列），拷了一份在 `_run/osm_export/store.csv`。
+- Equality 元件不能比文字（报 Text to Number），改成比品牌的序号。
+- 档里两个 File Path 存的是 `_run/osm_export/` 下的路径，换电脑要重新选。

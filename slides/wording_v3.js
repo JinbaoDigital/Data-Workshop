@@ -232,14 +232,6 @@ const W = [
   { old: "先做一小块城市的底图", title: "城市底图", sub: "OpenStreetMap，香港中环" },
   { old: "同一个地点有三套经纬度", title: "三套坐标系", header: ["坐标系", "使用者", "与 WGS-84 的偏差"],
     cells: [[2, 2, "GCJ-02 之上再偏移"]], below: ["store 表：lng_wgs，lng_gcj 两套"] },
-  { old: "底图来自 OpenStreetMap", title: "osm_base.json", bullets: ["主干路四级，河流", "WGS-84", "© OpenStreetMap contributors"] },
-  { old: "poi_map.gh 里三个脚本元件", title: "poi_map.gh", quals: { 1: "点，颜色", 3: "网格", 4: "路网，河流" } },
-  { old: "use_gcj 拨到 True", title: "use_gcj", lines: ["WGS-84：门店在路边", "GCJ-02：偏移约 600 米", "默认 False"] },
-  { old: "热力图：门店最密的地方", title: "热力图",
-    lines: (n) => [`${n("store_rows")} 家门店`, "深色：密", `高德开放平台，${n("fetched_at")}`, "底图 © OpenStreetMap contributors"] },
-  { old: "radius 滑杆决定", title: "radius", lines: ["300 米：点", "1500 米：片", "默认 900 米"] },
-  { old: "换品牌不用改代码", title: "sql 面板", bullets: ["双击 sql 面板", "WHERE brand = '星巴克'", "OK"] },
-  { old: "只看星巴克", title: "星巴克的热力图", lines: (n) => [`${n("by_brand.星巴克")} 家`, "热区：天河中部"] },
 
   // ---- 空间指标
   { old: "从论文里借一个公式", title: "空间指标", sub: "区位商，最近邻指数，Spacematrix" },

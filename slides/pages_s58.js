@@ -629,10 +629,41 @@ module.exports = ({ n }) => {
     { t: "table", title: "另一座城市", header: ["", ""], colW: [3.2, 8.9],
       rows: [["1", "openstreetmap.org，导出另一块范围"], ["2", "File Path，右键，Select one existing file"], ["3", "keys：height，building:levels 的栋数"], ["4", "h_max，default_lv"]],
       notes: "换一座城市只要四步，不用改任何代码。在网页上导出另一块范围的 .osm 文件；在 Grasshopper 的 File Path 上点右键重新选文件，整张图自己重算；先看 keys 面板里 height 和 building:levels 各有多少栋，知道这座城市的高度数据有多全；再调 h_max 和 default_lv 两个滑杆。覆盖太低的地方，图上大部分楼是默认高度，要在图注里写明，或者换一块数据更全的范围。" },
-    S("osm_gh_12_stores", "门店", [{ name: "File Path，Read File，Cull Index", qual: "store.csv，去掉表头" }, { name: "Text Split", qual: "逗号" }, { name: "List Item，Flatten Tree", qual: "−4，−3，1" }, { name: "osm_project", qual: "from_gcj = True" }, { name: "Construct Point，Sphere", qual: "r = 15" }, { name: "Create Set，Merge，List Item", qual: "品牌，颜色" }, { name: "Custom Preview" }], "04_poi_gh/osm_native_gz.gh",
-      "最后把前面整理好的咖啡门店放到底图上。底图换成广州：在 openstreetmap.org 导出北京路一带一公里见方的 .osm 文件，File Path 重新选它，建筑、道路、水、绿地全部自己重算。门店来自 01_data/clean/store.csv，也就是 MySQL 里 store 表导出来的那一份，全部用原生元件读：File Path 选 store.csv；Read File 一行一条；Cull Index 去掉第 0 行表头；Text Split 按逗号把每一行拆开。List Item 取第 −4 个和第 −3 个，就是倒数第四列 lng_gcj 和倒数第三列 lat_gcj；从后往前数，是因为有 19 家店的地址里带逗号，从前往后数会错位。第 1 个是 brand。三个 List Item 后面各接一个 Flatten Tree。经纬度接到 osm_project，lon0 和 lat0 还是接第一个 osm_read 的，from_gcj 接一个 Boolean Toggle，拨到 True：高德的坐标是 GCJ-02，这个开关先把它换回 WGS-84，再换算成米。Toggle 拨回 False，所有的点一起偏出去五六百米，就是前面讲的坐标系问题。出来的点接 Sphere 画成球。颜色按品牌：Create Set 把品牌变成序号，Merge 把三个 Colour Swatch 并成一个列表，List Item 按序号取颜色，接 Custom Preview。"),
-    P("osm_view_e_gz_top.jpg", "广州北京路，门店叠在 OSM 底图上", "广州北京路一带，约 1 公里见方。底图 © OpenStreetMap contributors，2026-12-02；门店：高德开放平台，2026-12-02",
-      "顶视图。底图是 OSM 的 327 栋建筑、道路、水面和绿地。蓝色的球是瑞幸，绿色是星巴克，红色是库迪；红叉是 OSM 自己记录的咖啡店。按 store 表算，这个范围里有 23 家门店：瑞幸 12，星巴克 8，库迪 3。范围以外的球是全市其余的门店，Grasshopper 把 2257 家都画了。这一带的楼大部分没有高度和层数的标签，所以按高度上色时基本是灰色，比香港中环差得多；这也是换城市以后要先看 keys 的原因。两份数据来源不同，坐标系不同，对齐以后才能放在一张图上。"),
+  ];
+  // 2026-12-02 教师定：广州这一段做分析，不只是放点。范围取全市门店最密的 3 公里见方（天河）。平面图，全部原生元件。
+  const gzA = [
+    { t: "divider", title: "广州天河", subtitle: "门店，地铁口，热力图",
+      notes: "香港那一段学了怎么把 OSM 变成底图。这一段回到我们自己的数据：把 MySQL 里整理好的咖啡门店放到广州的 OSM 底图上，再算两样东西，每家店到最近地铁口的距离，和每个位置周围有几家店。广州的 OSM 里建筑的高度标得很少，所以这一段只做平面图。" },
+    { t: "table", title: "两份数据", header: ["", "底图", "门店"], colW: [2.2, 5.2, 4.7], size: 16,
+      rows: [["来源", "OpenStreetMap，网页导出", "高德开放平台，store 表"], ["文件", "osm_export_gz_tianhe_20261202.osm", "store.csv"], ["坐标系", "WGS-84", "GCJ-02"],
+             ["范围", "113.3100，23.1175，113.3393，23.1445", "全市 2257 家，范围内 154 家"], ["内容", "建筑 2024，道路 3298，地铁口 56，绿地 92，水 9", "瑞幸 79，星巴克 47，库迪 28"]],
+      below: ["04_poi_gh/gz_tianhe.gh"],
+      notes: "范围是怎么选的：用 store 表里的经纬度，在全市找门店最多的 3 公里见方，落在天河，北到天河北，南到珠江新城北边，154 家。3 公里见方在 openstreetmap.org 上可以直接导出，这一块有 36802 个 node，在 50000 的上限以内。两份数据的坐标系不同：OSM 是 WGS-84，高德是 GCJ-02，后面要对齐。" },
+    S("gz_gh_1_base", "建筑", [{ name: "File Path，tag", qual: "building" }, { name: "osm_read，osm_project" }, { name: "Construct Point，Partition List，PolyLine" }, { name: "Boundary Surfaces", qual: "轮廓变成面" }, { name: "Custom Preview", qual: "Colour Swatch" }, { name: "keys，info" }], "04_poi_gh/gz_tianhe.gh",
+      "新开一个 Grasshopper 档。前面和香港一样：File Path 选广州的 .osm 文件，tag 写 building，osm_read，osm_project，Construct Point，Partition List，PolyLine，得到 2024 条轮廓。这一段不拉体块，改成平面：Surface 标签里的 Boundary Surfaces 把每条闭合的轮廓变成一个面，接 Custom Preview 和一个浅灰的 Colour Swatch。先看一眼 keys：2024 栋里写了层数的 464 栋，写了高度的 56 栋，所以不做三维。"),
+    S("gz_gh_2_layers", "道路，水，绿地，地铁口", [{ name: "tag", qual: "highway" }, { name: "tag", qual: "natural=water" }, { name: "tag", qual: "leisure" }, { name: "element，tag", qual: "node，地铁口" }, { name: "Sphere，Custom Preview", qual: "56 个" }, { name: "Boundary Surfaces" }], "04_poi_gh/gz_tianhe.gh",
+      "同一套元件复制四遍，改 tag。highway 是道路，3298 条。natural=water 是水面，leisure 是公园和球场，这两类也过 Boundary Surfaces 变成面。地铁口是 node：element 写 node，tag 写 railway=subway_entrance，读到 56 个点，用 Sphere 画成黑色的小球。每一个 osm_project 的 lon0 和 lat0 都接第一个 osm_read 的，所有图层用同一个原点。"),
+    P("gz_view_1_base.jpg", "底图：建筑，道路，水，绿地，地铁口", "广州天河，约 3 公里见方。底图 © OpenStreetMap contributors，2026-12-02", "广州天河 3 公里见方的底图，顶视。黑点是 56 个地铁出入口，灰线是道路，方框是范围。"),
+  ];
+  const gzB = [
+    S("gz_gh_3_stores", "门店", [{ name: "File Path，Read File，Cull Index", qual: "store.csv，去掉表头" }, { name: "Text Split", qual: "逗号" }, { name: "List Item，Flatten Tree", qual: "−4，−3，1" }, { name: "osm_project", qual: "from_gcj = True" }, { name: "Rectangle", qual: "half = 1500" }, { name: "Point In Curve，Cull Pattern", qual: "范围内 154 家" }, { name: "Create Set，Merge，List Item", qual: "品牌，颜色" }, { name: "Sphere，Custom Preview" }], "04_poi_gh/gz_tianhe.gh",
+      "门店来自 01_data/clean/store.csv，就是 MySQL 里 store 表导出来的那一份，全部用原生元件读。File Path 选 store.csv；Read File 一行一条；Cull Index 去掉第 0 行表头；Text Split 按逗号拆开。List Item 取第 −4 个和第 −3 个，是倒数第四列 lng_gcj 和倒数第三列 lat_gcj；从后往前数，是因为有 19 家店的地址里带逗号，从前往后数会错位。第 1 个是 brand。经纬度接到 osm_project，lon0 和 lat0 还是接第一个 osm_read 的，from_gcj 接一个 Boolean Toggle，拨到 True，先把高德的 GCJ-02 换回 WGS-84。全市 2257 家都会变成点，所以要裁到范围里：Rectangle 画一个边长 3000 米的方框，Point In Curve 判断每个点在不在框里，Cull Pattern 只留框里的，154 家。品牌同样裁一遍。颜色按品牌：Create Set 把品牌变成序号，Merge 把三个 Colour Swatch 并成一个列表，List Item 按序号取颜色。"),
+    { t: "pair", title: "from_gcj", views: [{ img: "gz_pair_wgs", label: "True，换回 WGS-84" }, { img: "gz_pair_gcj", label: "False，直接用 GCJ-02" }],
+      lines: ["偏移约 600 米", "底图 WGS-84，门店 GCJ-02"],
+      notes: "同一块地方放大了看。左边 from_gcj 是 True，门店落在楼和路边上。右边拨到 False，直接把高德的坐标当成 WGS-84 用，所有的店一起朝东南偏出去五六百米，落到别的街区去了。两份来源不同的数据叠在一起，第一件事是问各自的坐标系。" },
+    P("gz_view_2_stores.jpg", "154 家门店", "广州天河，约 3 公里见方。底图 © OpenStreetMap contributors，2026-12-02；门店：高德开放平台，2026-12-02", "蓝色是瑞幸 79 家，绿色是星巴克 47 家，红色是库迪 28 家，黑点是地铁出入口。门店沿着几条主干道和地铁站周围成团，东边中间那一片是城中村，几乎没有。"),
+    S("gz_gh_4_subway", "到最近地铁口的距离", [{ name: "Closest Point", qual: "P 门店，C 地铁口" }, { name: "Line，Custom Preview", qual: "门店到地铁口" }, { name: "List Length，Series，Graft Tree", qual: "0，1，2" }, { name: "Equality", qual: "品牌序号 = 0，1，2" }, { name: "Cull Pattern，Average，Round" }, { name: "Panel", qual: "290，281，309 米" }], "04_poi_gh/gz_tianhe.gh",
+      "第一个分析：每家店离最近的地铁口多远，三个品牌有没有差别。Closest Point 的 P 接范围内的 154 个门店，C 接 56 个地铁口，输出 P 是每家店最近的那个地铁口，D 是距离。Line 把门店和它最近的地铁口连起来，颜色还是按品牌。然后按品牌分开算平均：Series 生成 0，1，2 三个序号，Graft Tree 让它们各占一个分支；Equality 拿每家店的品牌序号和这三个数各比一次，得到三组真假；Cull Pattern 用这三组真假把距离分成三份；Average 各算一个平均，Round 取整。这一串相当于 SQL 里的 GROUP BY brand 加 AVG。"),
+    P("gz_view_3_lines.jpg", "每家门店连到最近的地铁口", "广州天河，约 3 公里见方。底图 © OpenStreetMap contributors，2026-12-02；门店：高德开放平台，2026-12-02", "每条线从一家门店连到离它最近的地铁出入口，颜色是品牌。线短的地方，店贴着地铁口开。东边和东南角的几条长线，是因为那一带的地铁口在范围以外，没有读进来。"),
+    { t: "table", title: "到最近地铁口的距离", header: ["品牌", "门店", "平均，米", "中位数，米"], colW: [3, 2.4, 3.2, 3.5],
+      rows: [["星巴克", "47", "281", "194"], ["瑞幸", "79", "290", "227"], ["库迪", "28", "309", "247"]],
+      below: ["直线距离。范围：广州天河，3 公里见方"],
+      notes: "三个品牌到最近地铁口的平均距离都在 300 米上下，星巴克最近，库迪最远，差别只有二三十米。中位数比平均数小不少，说明多数店在 200 米左右，少数店离得很远，把平均拉高了。这个结果有三条限制。一，量的是直线距离，实际走过去要绕路。二，范围边上的店，最近的地铁口可能在范围以外，算出来的距离偏大。三，库迪只有 28 家，样本少。平均数是 Grasshopper 里 Average 算的，中位数是把同一组距离取出来另算的。在这一块地方，三个品牌和地铁的关系看不出明显的区别。" },
+    S("gz_gh_5_heat", "热力图", [{ name: "Construct Point，XY Plane，cell，n", qual: "100 米，30 × 30" }, { name: "Square", qual: "900 个格子" }, { name: "Flatten Tree，Graft Tree，Boundary Surfaces" }, { name: "Area", qual: "格子的中心" }, { name: "Distance，radius，Smaller Than", qual: "300 米以内" }, { name: "Mass Addition", qual: "家数" }, { name: "n_max，Gradient", qual: "10" }, { name: "Custom Preview" }], "04_poi_gh/gz_tianhe.gh",
+      "第二个分析：热力图，也全部用原生元件。想法很简单：把范围切成 100 米的格子，数每个格子周围 300 米以内有几家店。Vector 标签 Grid 一组里的 Square 生成方格：P 是起点，放在范围的左下角；S 接滑杆 cell，100 米；Ex 和 Ey 接滑杆 n，30，一共 900 格。格子先 Flatten 再 Graft，一格一个分支。Area 取每一格的中心点。Distance 的 A 接中心点，B 接 154 个门店：每个分支里是这一格到所有门店的距离。Smaller Than 和滑杆 radius 比，小于 300 米的是真。Mass Addition 把真假加起来，真算 1，得到这一格周围的门店数，最多的一格是 17。Gradient 的 L1 接滑杆 n_max，设 10，色带从白到深红。格子过 Boundary Surfaces 变成面，接 Custom Preview。把 radius 调小，热区碎成一个个点；调大，连成一片。把 cell 调小，图更细，算得更慢。"),
+    P("gz_view_4_heat.jpg", "热力图：每格 300 米以内的门店数", "广州天河，约 3 公里见方。底图 © OpenStreetMap contributors，2026-12-02；门店：高德开放平台，2026-12-02", "颜色越深，周围 300 米以内的门店越多，深红是 10 家以上。最大的一片在南边，是珠江新城北侧到体育西路一带；北边两团在天河北和体育中心两侧。东边中间的空白是城中村和大学。热力图回答的是哪里密，上一张连线图回答的是离地铁多远，两张图用的是同一批点。"),
+    S("gz_gh_6_all", "gz_tianhe.gh", [], "04_poi_gh/gz_tianhe.gh",
+      "整张画布，从上到下：建筑，道路，水，绿地，地铁口，门店，到地铁口的距离，热力图。Python 元件只有 osm_read 和 osm_project 两种，其余全是原生元件。课后练习：把 tag 换成 amenity=school 或者 shop=mall，看门店和学校、商场的距离；或者导出自己熟悉的一块地方重做一遍。"),
   ];
   const paper = [
     { t: "divider", title: "从论文里借一个公式", subtitle: "区位商，最近邻指数，Spacematrix。教师演示，课后重做",
@@ -828,5 +859,5 @@ module.exports = ({ n }) => {
     ],
     notes: "这一页是案例页和概念页引用的文献。操作部分用到的软件和数据来源在前一页。" };
 
-  return { db, sqlb, chart, stage, map, hk, paper, tail, refs };
+  return { gzA, gzB, db, sqlb, chart, stage, map, hk, paper, tail, refs };
 };
