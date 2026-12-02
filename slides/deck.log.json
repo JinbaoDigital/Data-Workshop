@@ -4,10 +4,7 @@
   "missingShots": [
    "amap_01_console",
    "amap_02_key",
-   "bzy_01_home",
-   "cases/osm_view_a_height.jpg",
-   "cases/osm_view_b_type.jpg",
-   "cases/osm_view_c_dist.jpg"
+   "bzy_01_home"
   ],
   "unboxedShots": [
    "osm_gh_8_all"
@@ -2375,7 +2372,7 @@
   },
   {
    "n": 184,
-   "kind": "plate-missing",
+   "kind": "plate",
    "title": "按高度上色",
    "body": [],
    "notes": "mode 拨到 0。蓝色越深越高，上限 150 米。灰色是没有高度数据、按 4 层 12 米画的楼，共 418 栋。灰色和蓝色分开，是为了让看图的人知道哪些高度是数据，哪些是假设。"
@@ -2420,7 +2417,7 @@
   },
   {
    "n": 188,
-   "kind": "plate-missing",
+   "kind": "plate",
    "title": "按类型上色",
    "body": [],
    "notes": "mode 拨到 1。颜色表示 building 标签的值，图例在画布的 Panel 里。大部分楼只写了 yes，没有细分类型。"
@@ -2440,7 +2437,7 @@
   },
   {
    "n": 190,
-   "kind": "plate-missing",
+   "kind": "plate",
    "title": "按到咖啡店的距离上色",
    "body": [],
    "notes": "mode 拨到 2，顶视图。红点是 36 家咖啡店，楼的颜色越深离咖啡店越近，色标的范围是 0 到 300 米。"

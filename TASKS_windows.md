@@ -244,3 +244,8 @@
 - 三张结果图没有截到：我自己开的那个 Rhino（不是教师开着的那个）内存涨到 29 GB 后报内存不足，关掉了。之后新开 Rhino 两次都卡在启动，没有连上。课件里这三页现在是空白页，文件名 `slides/assets/cases/osm_view_a_height.jpg`，`osm_view_b_type.jpg`，`osm_view_c_dist.jpg`。
 - 那次崩溃在桌面留下了一个 `RHINO_EMERGENCY_SAVE.3dm`，是我临时的香港模型，可以删。
 - 崩溃之后 Power BI Desktop 弹出过一次 是否保存更改，我点了 取消，文件没有动。
+
+### 2026-12-02 20:30 补记：三张结果图截到了
+
+- 新开 Rhino 连不上的原因：上次崩溃以后，Rhino 启动时弹 复原自动保存 的提示，等人点。经教师同意用屏幕操作点了 确定，复原出来的模型另存到 `_run/recovered_autosave.3dm`（3 MB）。之后重开正常。
+- 重开后打开 `osm_native.gh`，mode 拨 0，1，2 各截一张：`osm_view_a_height.jpg`，`osm_view_b_type.jpg`，`osm_view_c_dist.jpg`。这次内存 1.7 GB，截完把这个 Rhino 关了。
