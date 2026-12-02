@@ -237,3 +237,10 @@
 - 截图：网页三张是云端浏览器截的（界面中文）；Grasshopper 八张是画布导出的图；Rhino 视窗五张是 ViewCapture。没有带 Grasshopper 视窗边框的屏幕截图，也没有截右键菜单（List Access，Select one existing file）。
 - 档里 File Path 存的是这台机器 `_run/osm_export/map.osm` 的路径，换电脑要右键重新选。
 - 没有做：水面，绿地，咖啡店的点；按到咖啡店的距离上色；把高德门店叠到这张底图上。
+
+### 2026-12-02 20:10 补记：osm_native.gh 加了三种上色，三张结果图还没截
+
+- `osm_native.gh` 里现在有：按高度（蓝色由浅到深，没有数据的 418 栋是灰色），按类型（Create Set，23 种），按到最近咖啡店的距离（Area，Closest Point，36 家），用 Stream Filter 和滑杆 mode 三选一；另有道路，水面（natural=water，17），绿地（leisure，33）。全部是原生元件，在 Rhino 8 里解算一次约 6 秒，除 Extrude 那两栋 0 层的楼以外没有报错。
+- 三张结果图没有截到：我自己开的那个 Rhino（不是教师开着的那个）内存涨到 29 GB 后报内存不足，关掉了。之后新开 Rhino 两次都卡在启动，没有连上。课件里这三页现在是空白页，文件名 `slides/assets/cases/osm_view_a_height.jpg`，`osm_view_b_type.jpg`，`osm_view_c_dist.jpg`。
+- 那次崩溃在桌面留下了一个 `RHINO_EMERGENCY_SAVE.3dm`，是我临时的香港模型，可以删。
+- 崩溃之后 Power BI Desktop 弹出过一次 是否保存更改，我点了 取消，文件没有动。
