@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 """Grasshopper Python 3 脚本元件：读 fetch_osm_area.py 写的 osm_area_*.json，生成一小块城市的体块底图。Rhino 8。
 
-状态：未在 Rhino 里跑过（2026-12-02 写，教师的电脑当时不在线）。只用标准库，不需要装任何包。
+状态：脚本本身已在 Windows 验证 2026-12-02（Rhino 8，香港中环 800 米，1449 栋，三种上色都出图）。
+      那次是在 Rhino 的 Python 里直接跑的；放进 Grasshopper 元件、接端口这一步还没做。只用标准库。
 
 元件设置
   输入
     json_path  str    osm_area_*.json 的完整路径。不接时自动找 .gh 上一层 01_data/raw 里最新的一个
-    mode       int    上色方式。0 按高度，1 按建筑类型，2 按到最近一个兴趣点的距离
+    mode       int    上色方式。0 按高度，1 按建筑类型，2 按到最近一个兴趣点的距离（0 到 300 米由深到浅）
     default_h  float  没有高度数据的楼给多高，米。默认 12
     poi_kind   str    mode 2 用哪一类兴趣点，默认 cafe。可选 restaurant，fast_food，convenience，station 等
   输出
@@ -33,6 +34,7 @@ from Grasshopper.Kernel.Data import GH_Path
 
 R_EARTH = 6371008.8
 GREY = sd.Color.FromArgb(200, 200, 200)
+NEAR_M = 300.0                            # mode 2 的色标范围：0 到 300 米
 RAMP = [(237, 248, 251), (158, 202, 225), (66, 146, 198), (8, 81, 156), (8, 48, 107)]     # 浅到深，单一色相
 KIND_COL = {"residential": (253, 174, 107), "apartments": (253, 174, 107), "house": (253, 208, 162),
             "commercial": (107, 174, 214), "office": (66, 146, 198), "retail": (158, 202, 225),
@@ -105,12 +107,11 @@ for b in data.get("buildings", []):
     cy = sum(xy(lon, lat)[1] for lon, lat in b["pts"][:-1]) / (len(b["pts"]) - 1)
     d = min(math.hypot(cx - tx, cy - ty) for tx, ty in targets) if targets else None
     rows.append((ex, c, b, h, d))
-d_max = max([r[4] for r in rows if r[4] is not None] or [1.0])
 for ex, c, b, h, d in rows:
     if mode == 1:
         col = sd.Color.FromArgb(*KIND_COL.get(b.get("kind", "yes"), KIND_COL["yes"]))
     elif mode == 2:
-        col = GREY if d is None else ramp(1.0 - d / d_max)          # 越近越深
+        col = GREY if d is None else ramp(1.0 - min(d, NEAR_M) / NEAR_M)   # 越近越深，NEAR_M 米以外都是最浅
     else:
         col = GREY if b.get("h_src") == "none" else ramp(math.sqrt(h / h_max))
     blocks.append(ex); colors.append(col); outlines.append(c)

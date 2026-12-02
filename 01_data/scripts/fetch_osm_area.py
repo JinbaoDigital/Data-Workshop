@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """从 OpenStreetMap（Overpass API）取一个点周围一小块城市的底图：建筑，道路，水，绿地，兴趣点。只用标准库。
 
-状态：未对真实接口跑过（2026-12-02 写，云端连不上 Overpass，教师的电脑当时不在线）。
-      解析和高度规则用 01_data/tests/test_osm_area.py 自检过。
+状态：已在 Windows 验证 2026-12-02（教师电脑上的 Linux 环境，maps.mail.ru 镜像）。
+      香港中环半径 800 米：建筑 1449 栋，有 height 的 71，只有层数的 552，两个都没有的 826；道路 3510 条，兴趣点 472 个。
+      overpass-api.de 当时回 406，kumi 超时，所以脚本先用一个很小的查询逐个试，通了再取数。
 
 用法：
   python 01_data/scripts/fetch_osm_area.py                              # 默认香港中环，半径 800 米
@@ -116,6 +117,7 @@ def main():
     ap.add_argument("--lon", type=float, default=114.1580)
     ap.add_argument("--radius", type=int, default=800, help="米，上限 %d" % MAX_RADIUS)
     ap.add_argument("--name", default="hk_central", help="写进文件名，用英文和下划线")
+    ap.add_argument("--endpoint", help="直接指定一个 Overpass 地址，跳过逐个试")
     ap.add_argument("--outdir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "raw"))
     a = ap.parse_args()
     if not 50 <= a.radius <= MAX_RADIUS:
@@ -123,16 +125,18 @@ def main():
     around = "(around:%d,%.6f,%.6f)" % (a.radius, a.lat, a.lon)
 
     used, got = None, {}
-    for url in ENDPOINTS:
+    probe = "[out:json][timeout:15];way[\"building\"](around:50,%.6f,%.6f);out ids 1;" % (a.lat, a.lon)
+    for url in ([a.endpoint] if a.endpoint else ENDPOINTS):
         try:
+            ask(url, probe, 20)                      # 先用一个很小的查询试通不通，20 秒不回就换下一个
             got[PARTS[0][0]] = ask(url, QUERY.format(body=PARTS[0][1].format(a=around)), 100).get("elements", [])
             used = url
             break
         except Exception as ex:
-            print("连不上 %s：%s" % (url, ex))
+            print("连不上 %s：%s" % (url, ex)); sys.stdout.flush()
     if used is None:
         sys.exit("三个 Overpass 地址都连不上")
-    print("用 %s" % used)
+    print("用 %s" % used); sys.stdout.flush()
     for kind, body in PARTS[1:]:
         time.sleep(3)
         for attempt in (1, 2, 3):
