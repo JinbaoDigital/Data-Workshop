@@ -1,4 +1,4 @@
--- 01_schema.sql  建库和四张表。MySQL 8.x。状态：未在 MySQL 上跑过。
+-- 01_schema.sql  建库和四张表。MySQL 8.x。状态：已在 Windows 验证 2026-12-02（MySQL 8.4.9，Workbench 26.10，10 条语句全部成功）。
 -- 在 MySQL Workbench 里打开，按闪电图标整段执行。
 
 CREATE DATABASE IF NOT EXISTS workshop
