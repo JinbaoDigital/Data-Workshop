@@ -120,6 +120,18 @@
 - 没有出现加密连接的警告。
 - 现有的 `02_powerbi/workshop.pbix` 还是读 CSV 的那一版；直连版留到逐步截图时重做。
 
+### 2026-12-02 13:20 补记：Grasshopper 档搭好了
+
+- `04_poi_gh/poi_map.gh` 是用 Rhino MCP 写脚本搭出来的（放元件、加减端口、填代码、连线），不是手拖的。三个 Python 3 脚本元件：门店（`poi_points.py`）、热力图（`heat_mesh.py`，新写的）、底图（`osm_base.py`）。另有 use_mysql、use_gcj 两个开关，sql 面板，radius（300 到 1500）、cell（100 到 400）两个滑杆，三个 Custom Preview，三个 info 面板。
+- MySQL 直读通了：`# r: pymysql` 第一次运行自动装包，约 6 秒；`SELECT * FROM v_map` 读到 2257 个点；把 sql 改成 `WHERE brand = '星巴克'` 读到 356 个点，热力图跟着变。
+- CSV 也通：不接 csv_path 时自动找 .gh 上一层的 `01_data/clean/store.csv`。**.gh 要先存盘才找得到**，没存过的新档会报找不到 store.csv。
+- use_gcj 开关能切到高德原始坐标。
+- 热力图输入端口没设 Type Hint 时拿到的是点的编号（Guid），脚本里自己换回坐标了。
+- 热力图改成只算有数的格子、相邻面共用顶点：颜色平滑，没有方框边。Grasshopper 预览直接显示网格的顶点颜色，不用另接元件。
+- 底图里 secondary 仍是正好 5000 条，可能被截断，没处理。
+- 视口抓图 `slides/assets/shots/gh_result_heat.png`、`gh_result_heat_starbucks.png`。画布的截图还没拍。
+- 这台机器上数据在 `_run/` 下，和仓库的目录不一样；仓库里的 .gh 打开后按 `../01_data/...` 找数据，等教师 git pull 之后要在仓库目录里再开一次确认。
+
 ## E. 课件和检查（约 1 小时）
 
 - [ ] **E1 建课件**。`node slides/build_deck.js --list`：缺截图 0，缺红框 0，缺数字 0。
