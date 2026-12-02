@@ -17,6 +17,6 @@ module.exports = (ctx) => {
     v2[iDb], ...x.db, ...v2.slice(iDb + 1, iChart),
     v2[iChart], ...x.chart, ...v2.slice(iChart + 1, iMap), ...x.stage,
     v2[iMap], ...x.map, ...v2.slice(iMap + 1, iEnd), ...x.tail,
-    ...v2.slice(iEnd, iRef + 1), x.refs, ...v2.slice(iRef + 1),
+    ...v2.slice(iEnd, iRef + 1), x.refs,   // 附录（段首和 A1 到 A3 三页）不放进第三版，第二版里还在
   ];
 };

@@ -1,6 +1,6 @@
 {
  "report": {
-  "slides": 270,
+  "slides": 266,
   "missingShots": [
    "amap_01_console",
    "amap_02_key",
@@ -2872,86 +2872,6 @@
    "title": "参考文献：案例和概念",
    "body": [],
    "notes": "这一页是案例页和概念页引用的文献。操作部分用到的软件和数据来源在前一页。"
-  },
-  {
-   "n": 267,
-   "kind": "divider",
-   "title": "附录",
-   "body": [],
-   "notes": "后面三页课上不讲。它们给课后自己重做的同学查安装、文件和报错。"
-  },
-  {
-   "n": 268,
-   "kind": "table",
-   "title": "附录 A1　课前装六样，Mac 不装 Power BI 和它的驱动",
-   "body": [
-    "MySQL Community Server",
-    "8.4",
-    "所有人",
-    "装完运行 MySQL Configurator",
-    "MySQL Workbench",
-    "最新",
-    "所有人",
-    "Test Connection 通过",
-    "Power BI Desktop",
-    "最新",
-    "Windows",
-    "能打开空白报表",
-    "MySQL Connector/NET",
-    "8.4.0",
-    "Windows",
-    "Power BI 里点 MySQL 数据库不再提示",
-    "Rhino",
-    "8",
-    "所有人",
-    "输入 Grasshopper 能打开画布",
-    "八爪鱼采集器",
-    "最新",
-    "所有人",
-    "能登录",
-    "软件 版本 谁装 检查装好了没有",
-    "RAWGraphs 是网页，不用装"
-   ],
-   "notes": "课前通知里的安装清单。MySQL 安装时会让你设一个 root 密码，记下来，课上要用。Connector/NET 要在 MySQL 官网的历史版本页里选 8.4.0，这是在讲台这台电脑上试过能用的版本。"
-  },
-  {
-   "n": 269,
-   "kind": "table",
-   "title": "附录 A2　文件夹里有什么，按用的顺序排",
-   "body": [
-    "取数",
-    "数据库",
-    "图表",
-    "流向",
-    "地图，连不上数据库时用",
-    "地图",
-    "文件 哪一段用"
-   ],
-   "notes": "所有文件按这个顺序用。raw 是原始数据，只读。clean 是和数据库里一样的结果，存成了 CSV。pbix 和 gh 是做好的成品，卡住的时候打开对照。"
-  },
-  {
-   "n": 270,
-   "kind": "table",
-   "title": "附录 A3　准备这堂课时实际遇到的五个报错",
-   "body": [
-    "Workbench 连接报错 10061",
-    "MySQL 服务没启动",
-    "运行 MySQL Configurator 走完配置",
-    "Workbench 找不到导入 CSV 的向导",
-    "这一版没有这个功能",
-    "用 02a 和 02b 两个脚本",
-    "Power BI 提示需要安装其他组件",
-    "没装 Connector/NET",
-    "装 8.4.0，重开 Power BI",
-    "Power BI 凭据填了连不上",
-    "停在 Windows 那一项",
-    "先点左边的 数据库 再填",
-    "Grasshopper 报找不到 store.csv",
-    ".gh 是新建的，没存过盘",
-    "打开课上发的 poi_map.gh",
-    "看到什么 原因 怎么办"
-   ],
-   "notes": "这五种都是在讲台这台电脑上准备时真的遇到过的。遇到报错先读报错的文字，它通常已经说了原因。Grasshopper 的脚本元件变红时，把鼠标放在右上角的红色气泡上能看到报错。"
   }
  ]
 }
