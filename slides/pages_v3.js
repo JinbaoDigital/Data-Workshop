@@ -12,11 +12,22 @@ module.exports = (ctx) => {
   const at = (t, title) => { const i = v2.findIndex((p) => p.t === t && (!title || p.title === title)); if (i < 0) throw new Error("找不到：" + (title || t)); return i; };
   const iDb = at("divider", "数据库"), iChart = at("divider", "图表"), iMap = at("divider", "地图"), iEnd = at("conclusions"), iRef = at("references");
   if (cut3 < 0) throw new Error("找不到分段的位置");
+  // 2026-12-02 教师定：案例只留和操作直接有关的十几页，其余不放进合并稿（各段的 pages_s*.js 里还在）
+  const KEEP = new Set(["full_14.jpg", "full_15.jpg", "s1_datasaurus.png", "full_25.jpg", "full_26.jpg", "full_27.jpg",
+    "full_56.jpg", "full_47.jpg", "full_48.jpg", "full_66.jpg", "full_61.jpg", "full_75.jpg", "w_057.jpg", "full_29.jpg"]);
+  const DROP = ["创建可视化的九个理由", "这些理由归成三个目的", "一个题目值得做的三个特征"];
+  const seen = new Set();
+  const trim = (list, keepSnow) => list.filter((p) => {
+    if (DROP.includes(p.title)) return false;
+    if (p.t !== "plate") return true;
+    if (!KEEP.has(p.img) || (p.img === "full_29.jpg" && !keepSnow) || seen.has(p.img)) return false;
+    seen.add(p.img); return true;
+  });
   return [
-    ...s03.slice(0, cut3), ...s12, ...s03.slice(cut3), ...s4,
-    v2[iDb], ...x.db, ...v2.slice(iDb + 1, iChart),
-    v2[iChart], ...x.chart, ...v2.slice(iChart + 1, iMap), ...x.stage,
-    v2[iMap], ...x.map, ...v2.slice(iMap + 1, iEnd), ...x.tail,
-    ...v2.slice(iEnd, iRef + 1), x.refs,   // 附录（段首和 A1 到 A3 三页）不放进第三版，第二版里还在
+    ...trim(s03.slice(0, cut3)), ...trim(s12), ...trim(s03.slice(cut3)), ...s4,
+    v2[iDb], ...trim(x.db), ...v2.slice(iDb + 1, iChart),
+    v2[iChart], ...trim(x.chart), ...v2.slice(iChart + 1, iMap), ...trim(x.stage),
+    v2[iMap], ...trim(x.map, true), ...v2.slice(iMap + 1, iEnd), ...x.hk, ...x.paper, ...trim(x.tail),
+    ...v2.slice(iEnd, iRef + 1), x.refs,   // 附录不放进第三版，第二版里还在
   ];
 };
