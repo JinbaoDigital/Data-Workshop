@@ -207,3 +207,8 @@
 
 - [x] 两个教师操作的例子放进 MySQL（各一个库，各一个脚本）
   结果：2026-12-02 在 Workbench 26 里跑通。`usda_food`：从 ers.usda.gov 下载的 food_table2.csv 原样装进 1372 行，视图 food_long、food_2015 和第二轮的 7 个数与讲义第 14 页逐个一致。`class_grades`：24 行，标准化结果 22 行。旧的 `practice` 库还留在 MySQL 里，脚本移到 `_previous_v1/`。
+
+- [ ] OSM 城市体块底图（香港为例）：跑 `python 01_data/scripts/fetch_osm_area.py`，把 `04_poi_gh/osm_city.py` 放进 Grasshopper 的 Python 3 元件
+  结果：
+  要记下的事：建筑一共几栋，有 height 的、只有层数的、两个都没有的各几栋；Extrusion 的方向对不对；三种上色各截一张图。
+  2026-12-02 两个脚本在云端写好，解析规则自检通过，真实接口和 Rhino 都还没跑（云端连不上 Overpass，教师的电脑当时不在线）。
