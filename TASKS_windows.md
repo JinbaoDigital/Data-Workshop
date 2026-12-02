@@ -249,3 +249,11 @@
 
 - 新开 Rhino 连不上的原因：上次崩溃以后，Rhino 启动时弹 复原自动保存 的提示，等人点。经教师同意用屏幕操作点了 确定，复原出来的模型另存到 `_run/recovered_autosave.3dm`（3 MB）。之后重开正常。
 - 重开后打开 `osm_native.gh`，mode 拨 0，1，2 各截一张：`osm_view_a_height.jpg`，`osm_view_b_type.jpg`，`osm_view_c_dist.jpg`。这次内存 1.7 GB，截完把这个 Rhino 关了。
+
+### 2026-12-02 21:05 补记：屏幕截图，门店叠到底图，Spacematrix 改用同一份 .osm
+
+- 屏幕截图三张（Grasshopper 真实窗口）：`osm_scr_1_ports`（放大后端口旁的加号减号），`osm_scr_2_filepath`（File Path 的右键菜单），`osm_scr_3_listaccess`（端口的右键菜单）。
+- `04_poi_gh/osm_native_gz.gh`：在 `osm_native.gh` 上加了门店一组。底图换成 `01_data/raw/osm_export_gz_beijinglu_20261202.osm`（广州北京路，范围 113.2600，23.1195，113.2700，23.1285；建筑 327 栋）。门店读 `store.csv`，全部原生元件（Read File，Cull Index，Text Split，List Item，Flatten Tree，Sphere，Create Set，Merge），经 `osm_project` 把 GCJ-02 换回 WGS-84。解算约 5 秒，没有报错，2257 个点。
+- 范围内 23 家门店（瑞幸 12，星巴克 8，库迪 3）是在云端按 `store.csv` 的 WGS 坐标数的，没有在 Grasshopper 里逐个核对。
+- 档里 File Path 存的是 `_run/osm_export/` 下的路径，换电脑要重新选两个文件。
+- Spacematrix 改用 `osm_export_hk_central_20261202.osm`，正中间 1 公里见方，5 × 5 个格子：GSI 0.35，FSI 4.19，L 11.9，OSR 0.15，最高一格 10.7。原来是接口取的 800 米圆（0.32，3.69，11.6，0.18）。
