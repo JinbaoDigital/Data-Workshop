@@ -41,5 +41,19 @@ module.exports = (ctx) => {
     v2[iMap], ...trim(x.map, true), ...x.hk, ...x.gzA, v2[iv("同一个地点有三套经纬度")], ...x.gzB, ...x.paper, ...trim(x.tail),
     ...v2.slice(iEnd, iRef + 1), x.refs,   // 附录不放进第三版，第二版里还在
   ];
+  // 2026-12-04 教师定：Power BI Desktop 只有 Windows 版，给用 Mac 的同学加两页，放在 Power BI 的操作页前面。
+  const mac = [
+    { t: "table", title: "Mac", header: ["", "课上", "课后"], colW: [2.2, 4.6, 5.3], size: 16,
+      rows: [["工具", "dashboard_mac.html", "Metabase 开源版"], ["数据", "store 表导出的数", "MySQL，活的连接"], ["安装", "双击，用浏览器打开", "Java，metabase.jar，localhost:3000"],
+             ["连接", "", "localhost，3306，workshop，reader"], ["图", "占比，结构，比值，交叉筛选", "选表或写 SQL，出图"]],
+      below: ["Power BI Desktop 只有 Windows 版", "02_powerbi/dashboard_mac.html"],
+      notes: "Power BI Desktop 只有 Windows 版。用 Mac 的同学，MySQL 和 Workbench 那一段照常做，到了这一段分两步。课上：打开文件夹里的 02_powerbi/dashboard_mac.html，双击就能用浏览器打开，不用装任何东西。它画的是同样的三张图，点一下可以互相筛选。要说清楚的是，这一页里的数是从 store 表导出来以后放进去的，数据库改了它不会跟着变。课后：想要图真的连着数据库，可以用 Metabase 的开源版。它在 Mac 和 Windows 上都能跑：装好 Java，从 metabase.com 下载 metabase.jar，在终端里运行 java -jar metabase.jar，浏览器打开 localhost:3000，添加数据库时选 MySQL，主机 localhost，端口 3306，库名 workshop，账号用我们建的只读账号 reader。之后选一张表或者写一句 SQL 就能出图，数据库里的数变了，刷新一下图就跟着变，这和 Power BI 连数据库是同一个道理。Tableau Public 是免费的，但它只能读文件，连不了 MySQL。" },
+    { t: "shot", img: "mac_dashboard", title: "dashboard_mac.html", caption: "02_powerbi/dashboard_mac.html",
+      items: [{ name: "品牌，区", qual: "当前的筛选" }, { name: "占比" }, { name: "结构" }, { name: "比值" }],
+      notes: "这一页和 Power BI 里要做的那一页报表是同一个内容：左上是三个品牌的占比，右上是各区的门店数按品牌堆起来，下面是每个区一家星巴克对应几家瑞幸，最下面还有一张表。点饼图里的一块或者上面的品牌按钮，按品牌筛选；点右边或者下面的一根柱子，按区筛选，占比跟着变成这个区的。图上是选了星巴克和天河区以后的样子。再点一次取消。" },
+  ];
+  const iPb = all.findIndex((q) => (q.title || "").startsWith("获取数据的列表里选 MySQL"));
+  if (iPb < 0) throw new Error("找不到 Power BI 的第一页");
+  all.splice(iPb, 0, ...mac);
   return require("./wording_v3.js")(all, ctx);   // 页面文字：词和数留在页面上，句子进备注
 };

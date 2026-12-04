@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>广州咖啡门店</title>
+<style>
+:root{--ink:#1a1a1a;--mute:#6b6b6b;--line:#e3e3e3;--bg:#fff;--b0:#1f4e9c;--b1:#00704a;--b2:#d2282e}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 40px}
+h1{font-size:26px;margin:0 0 4px}.src{color:var(--mute);font-size:13px;margin:0 0 20px}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:16px;padding:5px 12px;font-size:14px;cursor:pointer;background:#fff;color:var(--ink);display:flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}.chip.off{color:#aaa}.chip.off i{opacity:.25}
+.chip.sel{border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1.5fr;gap:18px}.card{border:1px solid var(--line);border-radius:8px;padding:16px}
+.card h2{font-size:15px;margin:0 0 10px;font-weight:600}.wide{grid-column:1/3}
+svg{width:100%;height:auto;display:block}text{font-size:12px;fill:var(--ink)}.ax{fill:var(--mute)}
+.hit{cursor:pointer}.dim{opacity:.22}
+#tip{position:fixed;pointer-events:none;background:#1a1a1a;color:#fff;font-size:12px;padding:6px 9px;border-radius:5px;display:none;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:500}
+tr.sel td{font-weight:600}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style></head><body><main>
+<h1>广州咖啡门店</h1>
+<p class="src">数据：workshop 库的 store 表，高德开放平台，2026-12-02 取数</p>
+<div class="bar" id="chips"></div>
+<div class="grid">
+<div class="card"><h2 id="t1">占比</h2><svg id="pie" viewBox="0 0 360 300"></svg></div>
+<div class="card"><h2>结构：各区的门店数</h2><svg id="stack" viewBox="0 0 560 300"></svg></div>
+<div class="card wide"><h2>比值：一家星巴克对应几家瑞幸</h2><svg id="ratio" viewBox="0 0 940 250"></svg></div>
+<div class="card wide"><h2>表</h2><div id="tbl"></div></div>
+</div></main><div id="tip"></div>
+<script>
+const D={"districts": ["天河区", "白云区", "番禺区", "海珠区", "越秀区", "黄埔区", "增城区", "荔湾区", "花都区", "南沙区", "从化区"], "brands": ["瑞幸", "星巴克", "库迪"], "counts": {"天河区": [234, 80, 97], "白云区": [233, 44, 100], "番禺区": [187, 47, 91], "海珠区": [144, 50, 55], "越秀区": [97, 43, 31], "黄埔区": [90, 22, 53], "增城区": [93, 17, 48], "荔湾区": [80, 26, 30], "花都区": [79, 15, 39], "南沙区": [49, 9, 27], "从化区": [28, 3, 16]}};
+const COL=["var(--b0)","var(--b1)","var(--b2)"];
+let brand=null, dist=null;                       // 当前筛选：一个品牌，一个区；null 是全部
+const NS="http://www.w3.org/2000/svg";
+const el=(p,t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+const tip=document.getElementById("tip");
+const hover=(e,html)=>{e.addEventListener("mousemove",ev=>{tip.style.display="block";tip.innerHTML=html();tip.style.left=ev.clientX+12+"px";tip.style.top=ev.clientY+12+"px"});e.addEventListener("mouseleave",()=>tip.style.display="none")};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function chips(){const c=document.getElementById("chips");c.innerHTML="";
+  D.brands.forEach((b,i)=>{const s=document.createElement("button");s.className="chip"+(brand===i?" sel":"")+(brand!==null&&brand!==i?" off":"");s.innerHTML='<i style="background:'+COL[i]+'"></i>'+b;s.onclick=()=>{brand=brand===i?null:i;draw()};c.appendChild(s)});
+  if(dist){const s=document.createElement("button");s.className="chip sel";s.textContent=dist+" ×";s.onclick=()=>{dist=null;draw()};c.appendChild(s)}}
+function pie(){const s=document.getElementById("pie");s.innerHTML="";
+  const v=D.brands.map((_,i)=>dist?D.counts[dist][i]:sum(D.districts.map(d=>D.counts[d][i])));const T=sum(v);
+  document.getElementById("t1").textContent="占比："+(dist||"全市")+" "+T+" 家";
+  let a0=-Math.PI/2;const cx=130,cy=150,R=105,r=58;
+  v.forEach((x,i)=>{const a1=a0+x/T*2*Math.PI,l=a1-a0>Math.PI?1:0,p=(a,q)=>[cx+q*Math.cos(a),cy+q*Math.sin(a)];
+    const [x0,y0]=p(a0,R),[x1,y1]=p(a1,R),[x2,y2]=p(a1,r),[x3,y3]=p(a0,r);
+    const g=el(s,"path",{d:`M${x0},${y0}A${R},${R} 0 ${l} 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 ${l} 0 ${x3},${y3}Z`,fill:COL[i],stroke:"#fff","stroke-width":2,class:"hit"+(brand!==null&&brand!==i?" dim":"")});
+    g.onclick=()=>{brand=brand===i?null:i;draw()};hover(g,()=>D.brands[i]+"　"+x+" 家　"+(x/T*100).toFixed(1)+"%");
+    el(s,"rect",{x:262,y:104+i*34,width:10,height:10,fill:COL[i],rx:2});el(s,"text",{x:278,y:113+i*34},D.brands[i]);el(s,"text",{x:278,y:128+i*34,class:"ax"},x+"　"+(x/T*100).toFixed(1)+"%");a0=a1});}
+function stack(){const s=document.getElementById("stack");s.innerHTML="";
+  const tot=D.districts.map(d=>sum(D.counts[d])),M=Math.max(...tot),x0=62,W=440,h=18,gap=6;
+  D.districts.forEach((d,j)=>{const y=10+j*(h+gap);let x=x0;
+    el(s,"text",{x:x0-8,y:y+13,"text-anchor":"end","font-weight":dist===d?600:400},d);
+    D.counts[d].forEach((v,i)=>{const w=v/M*W;const r=el(s,"rect",{x:x,y:y,width:Math.max(w-2,0),height:h,fill:COL[i],class:"hit"+((brand!==null&&brand!==i)||(dist&&dist!==d)?" dim":"")});
+      r.onclick=()=>{dist=dist===d?null:d;draw()};hover(r,()=>d+"　"+D.brands[i]+"　"+v+" 家");x+=w});
+    el(s,"text",{x:x+4,y:y+13,class:"ax"},brand===null?tot[j]:D.counts[d][brand]);});}
+function ratio(){const s=document.getElementById("ratio");s.innerHTML="";
+  const R=D.districts.map(d=>({d,v:D.counts[d][0]/D.counts[d][1]})).sort((a,b)=>b.v-a.v),M=Math.max(...R.map(x=>x.v)),bw=58,x0=40,H=180;
+  [0,2,4,6,8,10].filter(t=>t<=M+1).forEach(t=>{const y=20+H-t/M*H;el(s,"line",{x1:x0,x2:900,y1:y,y2:y,stroke:"#eee"});el(s,"text",{x:x0-6,y:y+4,"text-anchor":"end",class:"ax"},t)});
+  R.forEach((o,j)=>{const x=x0+16+j*(bw+20),hh=o.v/M*H;const r=el(s,"rect",{x:x,y:20+H-hh,width:bw,height:hh,fill:"#5b6b82",rx:3,class:"hit"+(dist&&dist!==o.d?" dim":"")});
+    r.onclick=()=>{dist=dist===o.d?null:o.d;draw()};hover(r,()=>o.d+"　瑞幸 "+D.counts[o.d][0]+" ÷ 星巴克 "+D.counts[o.d][1]+" = "+o.v.toFixed(1));
+    el(s,"text",{x:x+bw/2,y:20+H-hh-5,"text-anchor":"middle"},o.v.toFixed(1));el(s,"text",{x:x+bw/2,y:20+H+16,"text-anchor":"middle","font-weight":dist===o.d?600:400},o.d)});}
+function tbl(){let h="<table><tr><th>区</th>"+D.brands.map(b=>"<th>"+b+"</th>").join("")+"<th>合计</th><th>瑞幸 ÷ 星巴克</th></tr>";
+  D.districts.forEach(d=>{const c=D.counts[d];h+='<tr class="'+(dist===d?"sel":"")+'"><td>'+d+"</td>"+c.map(v=>"<td>"+v+"</td>").join("")+"<td>"+sum(c)+"</td><td>"+(c[0]/c[1]).toFixed(1)+"</td></tr>"});
+  const t=D.brands.map((_,i)=>sum(D.districts.map(d=>D.counts[d][i])));h+="<tr><td>全市</td>"+t.map(v=>"<td>"+v+"</td>").join("")+"<td>"+sum(t)+"</td><td>"+(t[0]/t[1]).toFixed(1)+"</td></tr></table>";
+  document.getElementById("tbl").innerHTML=h}
+function draw(){chips();pie();stack();ratio();tbl()}
+draw();
+</script></body></html>

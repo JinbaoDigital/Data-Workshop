@@ -126,3 +126,4 @@
 - 2026-12-02 教师定：香港底图一段要教怎么在 Grasshopper 里接。加四页：Python 3 Script 和 Script Editor，端口，输入，输出与预览。搭好的档 `04_poi_gh/osm_city.gh`。合并稿 217 页。
 - 2026-12-02 教师定：香港底图重搭，照同济（DigitalFUTURES 2026 W18，`scott-lbx/ws-df26-w18` 的 `03_gh_osm`）的教法。学生自己从 openstreetmap.org 导出 `.osm` 文件，课件里有网页的截图。Python 只做两件事，分成两个元件：`osm_read.py` 读数据，`osm_project.py` 对齐坐标系。几何、高度、上色全部用 Grasshopper 自带的元件。搭好的档 `04_poi_gh/osm_native.gh`，示例数据 `01_data/raw/osm_export_hk_central_20261202.osm`。旧的 `osm_city.py`、`osm_city.gh` 和接口取数的几页不放进课件，文件留着。合并稿 218 页。
 - 2026-12-02 教师定：广州这一段要有分析，热力图要留。做法：范围取全市门店最密的 3 公里见方（天河），平面图，全部原生元件。两个分析：每家店到最近地铁口的距离（按品牌比），热力图（100 米格子，300 米以内的门店数）。档 `04_poi_gh/gz_tianhe.gh`。第二版里用脚本元件做的 poi_map.gh 那几页不放进第三版。合并稿 232 页。
+- 2026-12-04 教师定：Power BI Desktop 只有 Windows 版，给用 Mac 的同学两条路。课上用 `02_powerbi/dashboard_mac.html`（离线，三张图加交叉筛选，数是 store 表导出的）；课后用 Metabase 开源版连 MySQL。课件加两页（Mac，dashboard_mac.html），合并稿 234 页。发给学生的包用 `tools/make_student_zip.sh` 打。
