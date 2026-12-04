@@ -325,6 +325,7 @@ module.exports = (pages, ctx) => {
     const now = new Set(strs(q));
     const gone = strs(p).filter((s) => !now.has(s) && s !== p.title && cjk(s) >= 5);
     const head = p.title !== q.title && !(p.notes || "").includes(p.title) ? p.title + "。" : "";
+    if (e.page && e.page.notes) { out.push(q); report.push({ old: p.title, now: q.title, gone: [] }); return; }
     q.notes = head + (p.notes || "") + (gone.length ? "页面上原来的说明：" + [...new Set(gone)].join("；") + "。" : "");
     out.push(q);
     report.push({ old: p.title, now: q.title + (q.subtitle && q.subtitle !== p.subtitle ? "（" + q.subtitle + "）" : ""), gone });
