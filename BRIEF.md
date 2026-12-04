@@ -129,3 +129,4 @@
 - 2026-12-04 教师定：Power BI Desktop 只有 Windows 版，给用 Mac 的同学两条路。课上用 `02_powerbi/dashboard_mac.html`（离线，三张图加交叉筛选，数是 store 表导出的）；课后用 Metabase 开源版连 MySQL。课件加两页（Mac，dashboard_mac.html），合并稿 234 页。发给学生的包用 `tools/make_student_zip.sh` 打。
 - 2026-12-04 教师定：讲八爪鱼之前加五页，HTML，JavaScript，JSON 各是什么，数据在哪里，一次采集的过程（HTML 那页用统计年鉴表 1-2 的真实源代码）。RAWGraphs 也画前面三张图（Stacked bar chart，Pie chart，Bar chart，用 `03_rawgraphs/wide.csv`），加导出一页。合并稿 244 页。
 - 2026-12-04 教师定：课件的文件名里不带 v3。现在的课件是 `数据工作坊_课件.pptx` 和同名 PDF（244 页）。原来叫这个名字的第二版（70 页）挪到 `_previous_v2/数据工作坊_课件_第二版_70页.pptx`。重建：`cd slides; PAGES=./pages_v3 OUT=数据工作坊_课件.pptx node build_deck.js`。
+- 2026-12-04：加一个讲课用的版本 `数据工作坊_课件_讲课用.pptx`，页面和课件相同，备注一句一行、前面标出所在的段。重建：`cd slides; TEACH=1 PAGES=./pages_v3 OUT=数据工作坊_课件_讲课用.pptx node build_deck.js`。这个版本不放进学生的包。

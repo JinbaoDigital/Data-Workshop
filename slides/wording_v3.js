@@ -18,7 +18,7 @@ const KEEP = Symbol("keep");
 
 const W = [
   { old: "今天下午要回答的四个问题", page: {
-      t: "table", title: "内容", header: ["", "内容", "工具"], colW: [3.0, 5.3, 3.8], size: 16,
+      notes: "今天下午一共九段。前两段讲为什么要可视化、数据是什么。第三段取数：高德的接口和八爪鱼。第四、五段是今天时间最长的部分：数据进 MySQL，清理，连接，查询。后面四段是四种输出：Power BI 的图表，RAWGraphs 的图，Grasshopper 的地图，最后用三个公式做空间分析。右边一列是每一段用到的工具。", t: "table", title: "内容", header: ["", "内容", "工具"], colW: [3.0, 5.3, 3.8], size: 16,
       rows: [
         ["为什么要可视化", "记录，推理，传达", ""],
         ["数据是什么", "数据集，字段，类型，元数据", ""],
@@ -291,7 +291,7 @@ module.exports = (pages, ctx) => {
     if (!e) { out.push(p); if (!["plate", "cover", "references"].includes(p.t)) report.push({ old: p.title, now: p.title, same: true }); return; }
     if (e.drop) { report.push({ old: p.title, now: "（不放进第三版）" }); return; }
     let q;
-    if (e.page) q = { ...e.page, notes: p.notes };
+    if (e.page) q = { notes: p.notes, ...e.page };
     else {
       q = { ...p };
       if (e.title) q.title = val(e.title);

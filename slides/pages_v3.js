@@ -101,5 +101,17 @@ module.exports = (ctx) => {
   const iPb = all.findIndex((q) => (q.title || "").startsWith("获取数据的列表里选 MySQL"));
   if (iPb < 0) throw new Error("找不到 Power BI 的第一页");
   all.splice(iPb, 0, ...mac);
-  return require("./wording_v3.js")(all, ctx);   // 页面文字：词和数留在页面上，句子进备注
+  const out = require("./wording_v3.js")(all, ctx);
+  // TEACH=1：讲课用的版本。页面一样，备注改成一句一行，去掉 页面上原来的说明 那一段，演示者视图里一眼能扫完。
+  if (process.env.TEACH) {
+    let sec = "";
+    for (const q of out) {
+      if (q.t === "divider") sec = q.title;
+      if (!q.notes) continue;
+      const body = q.notes.split("页面上原来的说明：")[0];
+      const lines = body.split("。").map((s) => s.trim()).filter(Boolean);
+      q.notes = (sec && q.t !== "divider" ? "【" + sec + "】\n" : "") + lines.map((s) => "· " + s).join("\n");
+    }
+  }
+  return out;   // 页面文字：词和数留在页面上，句子进备注
 };
